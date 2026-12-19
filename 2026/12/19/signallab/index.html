@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>用 SignalLab 看两段巡航，哪一段跟得更准？ · OneMe.Log</title>
-<meta name="description" content="同一份 60 秒的速度记录，每段只少算 8 个采样点，误差更小的那一段就换了。用我写的 SignalLab，跟着示例工程找找原因。">
+<title>SignalLab（时序数据分析与可视化工具） · OneMe.Log</title>
+<meta name="description" content="面向控制工程和实验数据分析的 Windows 桌面软件，支持多路信号联动显示、分段统计、控制性能分析和图表批量导出。">
 <link rel="canonical" href="https://ylm1379239710.github.io/2026/12/19/signallab/index.html"><link rel="icon" href="/coast.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -150,60 +150,20 @@
 </div></header>
 <main class="wrap"><div class="columns post"><section class="card paper">
 <div class="meta"><a href="/categories/%E8%87%AA%E7%A0%94%E8%BD%AF%E4%BB%B6/"><b>自研软件</b></a> · 2026-12-19 · 更新于 2026-12-19</div>
-<h1>用 SignalLab 看两段巡航，哪一段跟得更准？</h1>
-<div class="meta">Lyle　1754 字　约 5 分钟 <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
+<h1>SignalLab（时序数据分析与可视化工具）</h1>
+<div class="meta">Lyle　518 字　约 2 分钟 <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
 <button data-act="focus">阅读模式</button> <a href="#comments">评论 ↓</a></div>
-<p class="notice" data-date="2026-12-19T11:20:47.000Z" hidden></p>
-<article><p>先看下面这张图。红色虚线是目标速度，蓝线是实测速度。两次巡航都跑到了 12 m&#x2F;s 附近，蓝线也都在红线上下晃。只凭肉眼，你觉得哪一次跟得更准？</p>
-<p><img src="/img/projects/SignalLab.png" alt="SignalLab 工作区，上方是两次巡航的速度曲线，左下是跟踪误差，右下是累计位移"></p>
-<p>我算了两遍。第一遍，第一段误差更小。第二遍，第二段赢了。两次用的是同一份数据，连误差公式都没动，<strong>只是每段开头和结尾各少算了 4 个点</strong>。</p>
-<p>这次就拿这 60 秒的数据，带大家试试我写的 <strong>SignalLab</strong>。它是个在 Windows 本地跑的时序数据分析工具，可以把几路信号放在一起看，按条件分段，再逐段算误差、导出图表。</p>
-<h2 id="先把曲线跑起来"><a href="#先把曲线跑起来" class="headerlink" title="先把曲线跑起来"></a>先把曲线跑起来</h2><p><a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab/releases/latest/download/SignalLab-Windows-x64.zip">下载 Windows x64 便携版</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/ylm1379239710/SignalLab/5d6e5d7319eb8f2ed96bdf79369f36789c3eaa0f/Analysis/Resources/%E5%B7%A1%E8%88%AA%E5%88%86%E6%9E%90%E7%A4%BA%E4%BE%8B.csvproj">下载本文的巡航示例工程</a></p>
-<p>电脑上需要有 .NET Framework 4.8。把压缩包完整解压，双击 <code>SignalLab.exe</code>。想随手玩一玩，点首页的「试用示例」就行。想对照下面的数字，直接打开上面的 <code>.csvproj</code> 文件，里面已经存好了数据、图表和巡航规则。</p>
-<p>在速度图上按住 <code>Shift</code> 单击，放两条游标，分别拖到第 8 秒和第 12 秒。打开图表右上角的「读数」，就能看到这两个瞬间的差别。</p>
-<p>这两个时刻的目标速度都是 12 m&#x2F;s。工程里用<strong>目标速度减去实测速度</strong>来算跟踪误差。</p>
-<ul>
-<li><strong>第 8 秒</strong>，实测速度 12.1985 m&#x2F;s，跑快了，误差是 −0.1985 m&#x2F;s。</li>
-<li><strong>第 12 秒</strong>，实测速度 11.7234 m&#x2F;s，跑慢了，误差是 +0.2766 m&#x2F;s。</li>
-</ul>
-<p>这两个点恰好说明了一个问题。快一点、慢一点，直接求平均，正负就抵消了。第一段巡航的平均误差只有 −0.0064 m&#x2F;s，回头看左下角那张图，误差却能晃到 ±0.36 m&#x2F;s。</p>
-<h2 id="把两次巡航挑出来"><a href="#把两次巡航挑出来" class="headerlink" title="把两次巡航挑出来"></a>把两次巡航挑出来</h2><p>打开「任务分段 → 管理分段」，选中「巡航」，点「修改规则」。示例里用的条件是<strong>目标速度 ≥ 11 m&#x2F;s，连续满足至少 3 秒</strong>。</p>
-<p>这里我选了目标速度。假如用实测速度来划分，车速偶尔掉到阈值以下，最想看清的那几帧反而可能被排除掉。</p>
-<p><img src="/img/projects/SignalLab-stages.png" alt="按目标速度和持续时间筛选，预览中两段巡航各有 139 个采样点"></p>
-<p>第一段从 7.6 秒到 21.4 秒，第二段从 37.6 秒到 51.4 秒。每段持续 13.8 秒。采样频率是 10 Hz，算上起点和终点，一共是 139 个点。</p>
-<p>在左侧只勾选「跟踪误差」，按 <code>Ctrl+I</code>，选择「分阶段对比」，看<strong>均方根</strong>这一列。把每个误差平方，求平均，再开平方，得到的就是这段的均方根误差（RMSE）。这样一来，跑快和跑慢都会算进去。</p>
-<h2 id="少算的-8-个点去哪了？"><a href="#少算的-8-个点去哪了？" class="headerlink" title="少算的 8 个点去哪了？"></a>少算的 8 个点去哪了？</h2><p>把第一段起点放大看。第 7.6 秒，目标速度刚到 11.04 m&#x2F;s，还在往上爬。直到第 8 秒，红线才真正走平。结束时也一样，第 21 秒之后，目标速度已经在往下走了。</p>
-<p>再加一组分段，取名「恒速」，把条件改成<strong>目标速度 ≥ 12 m&#x2F;s</strong>，最短持续时间仍设为 3 秒。这份示例的目标速度最高就是 12 m&#x2F;s，所以这次只留下了两段平直的红线，分别是 8～21 秒和 38～51 秒。</p>
-<p>我用示例工程里的跟踪误差逐点复算了一遍。每段从 139 个点减到 131 个点，算出的 RMSE 如下，单位是 m&#x2F;s。</p>
-<table>
-<thead>
-<tr>
-<th>每段</th>
-<th align="right">第一段</th>
-<th align="right">第二段</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>139 点</td>
-<td align="right"><strong>0.2522</strong></td>
-<td align="right">0.2530</td>
-</tr>
-<tr>
-<td>131 点</td>
-<td align="right">0.2566</td>
-<td align="right"><strong>0.2557</strong></td>
-</tr>
-</tbody></table>
-<p>有意思的是，去掉斜坡后，两段的误差都变大了。把刚才去掉的 8 个点单独拿出来算，它们的 RMSE 分别只有 0.1649 和 0.2027 m&#x2F;s。两边都拉低了原来的结果，第一段被拉低得更多，于是名次换了。</p>
-<p>两次比较的差距都不到 0.001 m&#x2F;s。凭这份示例，我不会说哪一次控制得明显更好。要是写进实验报告，我会在误差旁边多写一行，交代清楚<strong>比较的是目标速度保持在 12 m&#x2F;s 的这 13 秒，还是连进出巡航的过程也一起算</strong>。</p>
-<h2 id="换成自己的实验数据"><a href="#换成自己的实验数据" class="headerlink" title="换成自己的实验数据"></a>换成自己的实验数据</h2><p>把 CSV、TSV 或 TXT 拖进窗口就能开始。数据在 Excel 里也行，连表头一起复制，到 SignalLab 里按 <code>Ctrl+V</code>。先核对时间列，再把目标值和实测值拖到同一张图上。</p>
-<p>出图时，双击游标加上「进入巡航」「退出巡航」这样的标注，按 <code>Ctrl+E</code> 导出当前图。要放进 Word，可以试试 EMF，放大后曲线依然清楚。</p>
-<p>最后有两个保存快捷键值得分开记。</p>
-<ul>
-<li><strong>下次接着看这份数据</strong>，按 <code>Ctrl+S</code> 保存工程。原始数据也在文件里，发给别人前记得检查一下。</li>
-<li><strong>下次换一批数据做同样的分析</strong>，按 <code>Ctrl+Alt+S</code> 保存 JSON 模板。只要对应的列名一致，分段规则、计算步骤和图表布局就能接着用。</li>
-</ul>
-<p><a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab">SignalLab 源码</a> · <a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab/blob/main/Analysis/Resources/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt">完整使用说明</a> · <a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab/issues">反馈问题</a></p>
+<p class="notice" data-date="2026-12-19T12:26:07.000Z" hidden></p>
+<article><p><strong>SignalLab</strong> 是一款面向控制工程与实验数据分析的 Windows 桌面软件。用户可以查看多路信号随时间的变化，比较不同实验阶段的数据，评估控制系统的跟踪性能。</p>
+<p><img src="/img/projects/SignalLab.png" alt="SignalLab 工作区同时显示目标速度、实测速度、跟踪误差和累计位移"></p>
+<h2 id="数据导入与可视化"><a href="#数据导入与可视化" class="headerlink" title="数据导入与可视化"></a>数据导入与可视化</h2><p>支持导入 CSV、TSV 和 TXT 文件，也可以直接粘贴从 Excel 复制的表格。多路信号可叠加在同一张图上，或分图显示。通过联动缩放、同步回放和游标读数，可以对照同一时刻各信号的数值及变化。</p>
+<h2 id="信号处理与性能分析"><a href="#信号处理与性能分析" class="headerlink" title="信号处理与性能分析"></a>信号处理与性能分析</h2><p>SignalLab 提供移动平均、中值滤波、低通滤波、微分和积分等运算，也支持通过自定义公式生成新的信号列。</p>
+<p>用户可按时间范围或信号条件划分实验阶段，比较各段的均值、均方根和极值。对于控制系统的实验数据，软件还可计算跟踪误差、均方根误差（RMSE），并分析阶跃响应的上升时间、峰值和调节时间。</p>
+<h2 id="批量处理与图表导出"><a href="#批量处理与图表导出" class="headerlink" title="批量处理与图表导出"></a>批量处理与图表导出</h2><p>工程文件可保存原始数据和分析状态。分段规则、计算步骤和图表布局也可另存为模板，批量应用于列名匹配的多份数据。</p>
+<p>图表支持自定义尺寸、分辨率、线型和标注，可导出为 PNG、JPEG、TIFF、SVG 或 EMF 格式，便于插入实验报告和论文。</p>
+<hr>
+<p>软件采用中文界面，在 Windows x64 本地运行，依赖 .NET Framework 4.8。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab/releases/latest/download/SignalLab-Windows-x64.zip">下载便携版</a> · <a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab">GitHub 仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/SignalLab/blob/main/Analysis/Resources/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt">使用说明</a></p>
 </article>
 <div class="chips"><a href="/tags/SignalLab/"># SignalLab</a><a href="/tags/%E6%8E%A7%E5%88%B6%E5%B7%A5%E7%A8%8B/"># 控制工程</a><a href="/tags/%E6%97%B6%E5%BA%8F%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/"># 时序数据分析</a></div>
 <p class="notice">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
@@ -231,7 +191,7 @@
   <path d="M3 10a2 2 0 0 0 2 2h3" />
   <path d="M3 5v12a2 2 0 0 0 2 2h3" />
 </svg>
- 文章目录</h3><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%8A%8A%E6%9B%B2%E7%BA%BF%E8%B7%91%E8%B5%B7%E6%9D%A5"><span class="toc-text">先把曲线跑起来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E4%B8%A4%E6%AC%A1%E5%B7%A1%E8%88%AA%E6%8C%91%E5%87%BA%E6%9D%A5"><span class="toc-text">把两次巡航挑出来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%91%E7%AE%97%E7%9A%84-8-%E4%B8%AA%E7%82%B9%E5%8E%BB%E5%93%AA%E4%BA%86%EF%BC%9F"><span class="toc-text">少算的 8 个点去哪了？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2%E6%88%90%E8%87%AA%E5%B7%B1%E7%9A%84%E5%AE%9E%E9%AA%8C%E6%95%B0%E6%8D%AE"><span class="toc-text">换成自己的实验数据</span></a></li></ol></aside></div>
+ 文章目录</h3><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%85%A5%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96"><span class="toc-text">数据导入与可视化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86%E4%B8%8E%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90"><span class="toc-text">信号处理与性能分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%B9%E9%87%8F%E5%A4%84%E7%90%86%E4%B8%8E%E5%9B%BE%E8%A1%A8%E5%AF%BC%E5%87%BA"><span class="toc-text">批量处理与图表导出</span></a></li></ol></aside></div>
 </main>
 <footer class="wrap">© 2025 – 2026 Lyle　·　Hexo / Horizon
 <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv"></span></span> <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span></span>
