@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 234">
+<rect width="480" height="234" fill="#eef3f7" rx="14"/>
+<g font-family="monospace" font-size="24" text-anchor="middle" fill="#203346">
+<g transform="translate(0 44)"><text x="42" y="7"></text><circle cx="100" r="27" fill="#99d9df"/><text x="100" y="8">2</text><text x="169" y="7">⟶</text><circle cx="235" r="27" fill="#99d9df"/><text x="235" y="8">4</text><text x="304" y="7">⟶</text><circle cx="370" r="27" fill="#99d9df"/><text x="370" y="8">3</text></g><g transform="translate(0 116)"><text x="42" y="7">+</text><circle cx="100" r="27" fill="#99d9df"/><text x="100" y="8">5</text><text x="169" y="7">⟶</text><circle cx="235" r="27" fill="#99d9df"/><text x="235" y="8">6</text><text x="304" y="7">⟶</text><circle cx="370" r="27" fill="#99d9df"/><text x="370" y="8">4</text></g><g transform="translate(0 188)"><text x="42" y="7">=</text><circle cx="100" r="27" fill="#ffb580"/><text x="100" y="8">7</text><text x="169" y="7">⟶</text><circle cx="235" r="27" fill="#ffb580"/><text x="235" y="8">0</text><text x="304" y="7">⟶</text><circle cx="370" r="27" fill="#ffb580"/><text x="370" y="8">8</text></g>
+</g></svg>

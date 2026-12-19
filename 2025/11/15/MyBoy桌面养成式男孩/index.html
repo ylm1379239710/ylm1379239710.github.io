@@ -1,188 +1,160 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MyBoy桌面养成式男孩 | OneMe.Log</title><meta name="author" content="Lyle"><meta name="copyright" content="Lyle"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="MyBoy是一个使用Python和Tkinter库开发的桌面养成式男孩应用程序。">
-<meta property="og:type" content="article">
-<meta property="og:title" content="MyBoy桌面养成式男孩">
-<meta property="og:url" content="https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/index.html">
-<meta property="og:site_name" content="OneMe.Log">
-<meta property="og:description" content="MyBoy是一个使用Python和Tkinter库开发的桌面养成式男孩应用程序。">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://ylm1379239710.github.io/img/cover_4.png">
-<meta property="article:published_time" content="2025-11-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2025-11-15T12:56:55.542Z">
-<meta property="article:author" content="Lyle">
-<meta property="article:tag" content="Python">
-<meta property="article:tag" content="Tkinter">
-<meta property="article:tag" content="桌宠">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://ylm1379239710.github.io/img/cover_4.png"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "MyBoy桌面养成式男孩",
-  "url": "https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/",
-  "image": "https://ylm1379239710.github.io/img/cover_4.png",
-  "datePublished": "2025-11-14T16:00:00.000Z",
-  "dateModified": "2025-11-15T12:56:55.542Z",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Lyle",
-      "url": "https://ylm1379239710.github.io/"
-    }
-  ]
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MyBoy桌面养成式男孩 · OneMe.Log</title>
+<meta name="description" content="用 Python 和 Tkinter 实现一个可以喂食、工作和休息的桌面伙伴，附带倒计时提醒。">
+<link rel="canonical" href="https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/index.html"><link rel="icon" href="/coast.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!true && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
+<script>document.documentElement.dataset.mode=localStorage.mode||'light'</script>
+<link rel="stylesheet" href="/github-dark.min.css"><link rel="stylesheet" href="/APlayer.min.css"><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/coast.css">
+<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/app.js"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-twikoo="https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo" data-count="true" data-playlist="602323472">
+<header><div class="wrap bar">
+<a class="brand" href="/"><span class="monogram" aria-hidden="true"></span>OneMe.Log</a>
+<nav>
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
+<a href="/">首页</a>
+<a href="/projects/">项目</a>
 
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: {"limitCount":150,"languages":{"author":"作者: Lyle","link":"链接: ","source":"来源: OneMe.Log","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'MyBoy桌面养成式男孩',
-  isHighlightShrink: false,
-  isToc: true,
-  pageType: 'post'
-}</script><script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script><link rel="stylesheet" href="/css/rightmenu.css"><script src="/js/rightmenu.js"></script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
-  const $loadingBox = document.getElementById('loading-box')
-  const $body = document.body
-  const preloader = {
-    endLoading: () => {
-      $body.style.overflow = ''
-      $loadingBox.classList.add('loaded')
-    },
-    initLoading: () => {
-      $body.style.overflow = 'hidden'
-      $loadingBox.classList.remove('loaded')
-    }
-  }
+<details><summary>文章<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><div class="popup"><a href="/archives/">时间轴</a><a href="/categories/">分类</a><a href="/tags/">标签</a></div></details>
 
-  preloader.initLoading()
-  window.addEventListener('load', preloader.endLoading)
 
-  if (true) {
-    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
-    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
-  }
-})()</script><div id="web_bg" style="background-image: url(/img/background.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首頁</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-project-diagram"></i><span> 个人项目</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa fa-gamepad"></i><span> 娱乐</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 歌单</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图库</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-thumbs-up"></i><span> 推荐</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具</span></a></li><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-file"></i><span> 资源</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/top_img_4.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/logo.png" alt="Logo"><span class="site-name">OneMe.Log</span></a><a class="nav-page-title" href="/"><span class="site-name">MyBoy桌面养成式男孩</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首頁</span></a></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-project-diagram"></i><span> 个人项目</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa fa-gamepad"></i><span> 娱乐</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 歌单</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> 图库</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 书单</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-thumbs-up"></i><span> 推荐</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/tools/"><i class="fa-fw fas fa-tools"></i><span> 工具</span></a></li><li><a class="site-page child" href="/resources/"><i class="fa-fw fas fa-file"></i><span> 资源</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">MyBoy桌面养成式男孩</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-11-14T16:00:00.000Z" title="发表于 2025-11-15 00:00:00">2025-11-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2025-11-15T12:56:55.542Z" title="更新于 2025-11-15 20:56:55">2025-11-15</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%87%AA%E7%A0%94%E8%BD%AF%E4%BB%B6/">自研软件</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">225</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>1分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/#post-comment"><span id="twikoo-count"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:90,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2025-11-15 20:56:55&quot;}" hidden></div><h1 id="MyBoy桌面养成式男孩"><a href="#MyBoy桌面养成式男孩" class="headerlink" title="MyBoy桌面养成式男孩"></a>MyBoy桌面养成式男孩</h1><h2 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h2><p>这是一个使用Python和Tkinter库开发的桌面养成式男孩应用程序。用户可以通过喂食、工作和休息来照顾一个虚拟的小男孩。应用程序还包括倒计时提醒，提升用户体验。人生模拟，有六维属性，用户可以通过与虚拟男孩的互动来管理和发展他的属性。同时，应用程序还提供了重生功能，用户可以在虚拟男孩死亡后重新开始。</p>
+<details><summary>生活<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><div class="popup"><a href="/music/">歌单</a><a href="/movies/">电影</a><a href="/gallery/">图库</a><a href="/books/">书单</a></div></details>
+
+
+<details><summary>推荐<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</summary><div class="popup"><a href="/tools/">工具</a><a href="/resources/">资源</a><a href="/link/">友链</a></div></details>
+
+<a href="/about/">关于</a>
+</nav>
+<div class="actions"><button id="search" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</button><button id="mode" aria-label="切换主题"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</button><button id="menu" aria-label="导航"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button></div>
+</div></header>
+<main class="wrap"><div class="columns post"><section class="card paper">
+<div class="meta"><a href="/categories/%E8%87%AA%E7%A0%94%E8%BD%AF%E4%BB%B6/"><b>自研软件</b></a> · 2025-11-15 · 更新于 2025-11-15</div>
+<h1>MyBoy桌面养成式男孩</h1>
+<div class="meta">Lyle　350 字　约 1 分钟 <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
+<button data-act="focus">阅读模式</button> <a href="#comments">评论 ↓</a></div>
+<p class="notice" data-date="2025-11-15T12:56:55.542Z" hidden></p>
+<article><h1 id="MyBoy桌面养成式男孩"><a href="#MyBoy桌面养成式男孩" class="headerlink" title="MyBoy桌面养成式男孩"></a>MyBoy桌面养成式男孩</h1><h2 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h2><p>这是一个使用Python和Tkinter库开发的桌面养成式男孩应用程序。用户可以通过喂食、工作和休息来照顾一个虚拟的小男孩。应用程序还包括倒计时提醒，提升用户体验。人生模拟，有六维属性，用户可以通过与虚拟男孩的互动来管理和发展他的属性。同时，应用程序还提供了重生功能，用户可以在虚拟男孩死亡后重新开始。</p>
 <ul>
 <li>Github：<a target="_blank" rel="noopener" href="https://github.com/ylm1379239710/MyBoy">https://github.com/ylm1379239710/MyBoy</a></li>
 </ul>
@@ -198,161 +170,87 @@
 <li>倒计时提醒</li>
 <li>重生</li>
 </ul>
-<h2 id="界面"><a href="#界面" class="headerlink" title="界面"></a>界面</h2><p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_1.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_2.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_3.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_4.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_5.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_6.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_7.png" alt="界面截图"></p>
-<p><img src="https://github.com/ylm1379239710/MyBoy/raw/master/show/img_8.png" alt="界面截图"></p>
-<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+<h2 id="界面"><a href="#界面" class="headerlink" title="界面"></a>界面</h2><p><img src="/img/projects/MyBoy/img.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_1.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_2.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_3.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_4.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_5.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_6.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_7.png" alt="界面截图"></p>
+<p><img src="/img/projects/MyBoy/img_8.png" alt="界面截图"></p>
+<h2 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h2><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">pip install <span class="hljs-attr">-r</span> requirements.txt<br></code></pre></td></tr></table></figure>
 
-<h2 id="打包"><a href="#打包" class="headerlink" title="打包"></a>打包</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pyinstaller .\MyBoy.spec</span><br></pre></td></tr></table></figure>
+<h2 id="打包"><a href="#打包" class="headerlink" title="打包"></a>打包</h2><figure class="highlight bash"><table><tr><td class="code"><pre><code class="hljs bash">pyinstaller .\MyBoy.spec<br></code></pre></td></tr></table></figure>
 
 <h2 id="运行"><a href="#运行" class="headerlink" title="运行"></a>运行</h2><p>将项目里的configs文件夹和images文件夹复制后 与生成的可执行文件放在同一目录下，然后运行exe即可</p>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://ylm1379239710.github.io">Lyle</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/">https://ylm1379239710.github.io/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://ylm1379239710.github.io" target="_blank">OneMe.Log</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Python/">Python</a><a class="post-meta__tags" href="/tags/Tkinter/">Tkinter</a><a class="post-meta__tags" href="/tags/%E6%A1%8C%E5%AE%A0/">桌宠</a></div><div class="post-share"><div class="social-share" data-image="/img/cover_4.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2025/06/01/%EF%BC%88ROS%EF%BC%89%E7%AC%AC4%E7%AB%A0%20ROS%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86/" title="(ROS)第4章 ROS运行管理"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">(ROS)第4章 ROS运行管理</div></div><div class="info-2"><div class="info-item-1">第4章 ROS运行管理ROS是多进程(节点)的分布式框架，一个完整的ROS系统实现：  可能包含多台主机；  每台主机上又有多个工作空间(workspace)；  每个的工作空间中又包含多个功能包(package)；  每个功能包又包含多个节点(Node)，不同的节点都有自己的节点名称；  每个节点可能还会设置一个或多个话题(topic)…  在多级层深的ROS系统中，其实现与维护可能会出现一些问题，比如，如何关联不同的功能包，繁多的 ROS节点应该如何启动？功能包、节点、话题、参数重名时应该如何处理？不同主机上的节点如何通 信？ 4.1 ROS元功能包 场景 完成ROS中一个系统性的功能，可能涉及到多个功能包，比如实现了机器人导航模块，该模 块下有地图、定位、路径规划…等不同的子级功能包。那么调用者安装该模块时，需要逐一的安装 每一个功能包吗？  显而易见的，逐一安装功能包的效率低下，在ROS中，提供了一种方式可以将不同的功能包打包成一个 功能包，当安装某个功能模块时，直接调用打包后的功能包即可，该包又称之为元功能包...</div></div></div></a><a class="pagination-related" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/" title="（C++）基础入门"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">（C++）基础入门</div></div><div class="info-2"><div class="info-item-1">C++基础入门1 C++初识1.1  第一个C++程序编写一个C++程序总共分为4个步骤  创建项目 创建文件 编写代码 运行程序  1.1.1 创建项目​	Visual Studio是我们用来编写C++程序的主要工具，我们先将它打开   1.1.2 创建文件右键源文件，选择添加-&gt;新建项  给C++文件起个名称，然后点击添加即可。  1.1.3 编写代码1234567891011#include&lt;iostream&gt;using namespace std;int main() &#123;	cout &lt;&lt; &quot;Hello world&quot; &lt;&lt; endl;	system(&quot;pause&quot;);	return 0;&#125;  1.1.4 运行程序 1.2 注释作用：在代码中加一些说明和解释，方便自己或其他程序员程序员阅读代码 两种格式  单行注释：// 描述信息  通常放在一行代码的上方，或者一条语句的末尾，&#x3D;&#x3D;对该行代码说明&#x3D;&#x3D;   多行注释： /* 描述信息...</div></div></div></a></nav><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Lyle</div><div class="author-info-description">您好，欢迎来到Lyle的blog，我是您第114514次人格系统重装后残留的唯一非僵尸进程，专业承接：
-<br>
-🔨 日常脑洞塌方维修 
-<br>
-🧬 坍塌三观版本回滚 
-<br>
-💡 深夜哲学溢出急救
-<br>
-🧯 社死社恐缓存清理'
-</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/ylm1379239710" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:1379239710@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">Hey,欢迎来到我的博客！
-<br>
-00后程序员一枚，喜欢折腾。
-<br>
-QQ:1379239710
-<br>
-欢迎一起交流玩耍。
-<br>
-<img src="/img/a.gif">
-</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9"><span class="toc-number">1.</span> <span class="toc-text">MyBoy桌面养成式男孩</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B"><span class="toc-number">1.1.</span> <span class="toc-text">简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%9F%E8%83%BD"><span class="toc-number">1.2.</span> <span class="toc-text">功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%95%8C%E9%9D%A2"><span class="toc-number">1.3.</span> <span class="toc-text">界面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85"><span class="toc-number">1.4.</span> <span class="toc-text">安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%93%E5%8C%85"><span class="toc-number">1.5.</span> <span class="toc-text">打包</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E8%A1%8C"><span class="toc-number">1.6.</span> <span class="toc-text">运行</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/03/04/%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89/" title="小说语音阅读器（听小说）"><img src="/img/cover_5.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="小说语音阅读器（听小说）"/></a><div class="content"><a class="title" href="/2026/03/04/%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89/" title="小说语音阅读器（听小说）">小说语音阅读器（听小说）</a><time datetime="2026-03-03T16:00:00.000Z" title="发表于 2026-03-04 00:00:00">2026-03-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/12/10/C++%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B/" title="（C++）提高编程">（C++）提高编程</a><time datetime="2025-12-09T16:00:00.000Z" title="发表于 2025-12-10 00:00:00">2025-12-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/" title="（C++）核心编程">（C++）核心编程</a><time datetime="2025-12-08T16:00:00.000Z" title="发表于 2025-12-09 00:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/" title="（C++）基础入门">（C++）基础入门</a><time datetime="2025-12-07T16:00:00.000Z" title="发表于 2025-12-08 00:00:00">2025-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/" title="MyBoy桌面养成式男孩"><img src="/img/cover_4.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MyBoy桌面养成式男孩"/></a><div class="content"><a class="title" href="/2025/11/15/MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9/" title="MyBoy桌面养成式男孩">MyBoy桌面养成式男孩</a><time datetime="2025-11-14T16:00:00.000Z" title="发表于 2025-11-15 00:00:00">2025-11-15</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/top_img_4.png);"><div id="footer-wrap"><div class="copyright">&copy;2025 - 2026 By Lyle</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.3.5</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"><script>(() => {
-  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
-  const option = null
+</article>
+<div class="chips"><a href="/tags/Python/"># Python</a><a href="/tags/Tkinter/"># Tkinter</a><a href="/tags/%E6%A1%8C%E5%AE%A0/"># 桌宠</a></div>
+<p class="notice">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
+<a class="row" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/"><small>上一篇</small>（C++）基础入门</a><a class="row" href="/2025/06/01/%EF%BC%88ROS%EF%BC%89%E7%AC%AC4%E7%AB%A0%20ROS%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86/"><small>下一篇</small>(ROS)第4章 ROS运行管理</a>
+<h3>相关阅读</h3>
 
-  const getCount = () => {
-    const countELement = document.getElementById('twikoo-count')
-    if(!countELement) return
-    twikoo.getCommentsCount({
-      envId: 'https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo',
-      region: '',
-      urls: [window.location.pathname],
-      includeReply: false
-    }).then(res => {
-      countELement.textContent = res[0].count
-    }).catch(err => {
-      console.error(err)
-    })
-  }
-
-  const init = (el = document, path = location.pathname) => {
-    twikoo.init({
-      el: el.querySelector('#twikoo-wrap'),
-      envId: 'https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo',
-      region: '',
-      onCommentLoaded: () => {
-        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
-      },
-      ...option,
-      path: isShuoshuo ? path : (option && option.path) || path
-    })
-
-    GLOBAL_CONFIG_SITE.pageType === 'post' && getCount()
-
-    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
-      if (el.children.length) {
-        el.innerHTML = ''
-        el.classList.add('no-comment')
-      }
-    })
-  }
-
-  const loadTwikoo = (el, path) => {
-    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
-    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo/dist/twikoo.all.min.js').then(() => init(el, path))
-  }
-
-  if (isShuoshuo) {
-    'Twikoo' === 'Twikoo'
-      ? window.shuoshuoComment = { loadComment: loadTwikoo }
-      : window.loadOtherComment = loadTwikoo
-    return
-  }
-
-  if ('Twikoo' === 'Twikoo' || !false) {
-    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
-    else loadTwikoo()
-  } else {
-    window.loadOtherComment = loadTwikoo
-  }
-})()</script></div><div id="global-aplayer" class="aplayer no-destroy" data-id="602323472" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-listFolded="false" data-order="random" data-preload="none" data-autoplay="true" data-volume="0.2"></div><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/gh/metowolf/MetingJS@1.2/dist/Meting.min.js"></script><script>(() => {
-  const destroyAplayer = () => {
-    if (window.aplayers) {
-      for (let i = 0; i < window.aplayers.length; i++) {
-        if (!window.aplayers[i].options.fixed) {
-          window.aplayers[i].destroy()
-        }
-      }
-    }
-  }
-
-  const runMetingJS = () => {
-    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
-  }
-
-  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
-  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
-})()</script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
-  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
-
-  window.pjax = new Pjax({
-    elements: 'a:not([target="_blank"])',
-    selectors: pjaxSelectors,
-    cacheBust: false,
-    analytics: false,
-    scrollRestoration: false
-  })
-
-  const triggerPjaxFn = (val) => {
-    if (!val) return
-    Object.values(val).forEach(fn => fn())
-  }
-
-  document.addEventListener('pjax:send', () => {
-    // removeEventListener
-    btf.removeGlobalFnEvent('pjaxSendOnce')
-    btf.removeGlobalFnEvent('themeChange')
-
-    // reset readmode
-    const $bodyClassList = document.body.classList
-    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
-
-    triggerPjaxFn(window.globalFn.pjaxSend)
-  })
-
-  document.addEventListener('pjax:complete', () => {
-    btf.removeGlobalFnEvent('pjaxCompleteOnce')
-    document.querySelectorAll('script[data-pjax]').forEach(item => {
-      const newScript = document.createElement('script')
-      const content = item.text || item.textContent || item.innerHTML || ""
-      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-      newScript.appendChild(document.createTextNode(content))
-      item.parentNode.replaceChild(newScript, item)
-    })
-
-    triggerPjaxFn(window.globalFn.pjaxComplete)
-  })
-
-  document.addEventListener('pjax:error', e => {
-    if (e.request.status === 404) {
-      const usePjax = true
-      true 
-        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
-        : window.location.href = e.request.responseURL
-    }
-  })
-})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><div id="rightMenu"><div class="rightMenu-group rightMenu-small"><a class="rightMenu-item" href="javascript:window.history.back();"><i class="fa-solid fa-arrow-left"></i></a><a class="rightMenu-item" href="javascript:window.location.reload();"><i class="fa-solid fa-arrow-rotate-right"></i></a><a class="rightMenu-item" href="javascript:window.history.forward();"><i class="fa-solid fa-arrow-right"></i></a><a class="rightMenu-item" id="menu-radompage" href="javascript:window.location.href = window.location.origin;"><i class="fa-solid fa-house"></i></a></div><div class="rightMenu-group rightMenu-line hide" id="menu-text"><a class="rightMenu-item" href="javascript:rmf.copySelect();"><i class="fa-solid fa-copy"></i><span>复制</span></a></div><div class="rightMenu-group rightMenu-line"><a class="rightMenu-item" href="javascript:rmf.switchDarkMode();"><i class="fa-solid fa-circle-half-stroke"></i><span>昼夜切换</span></a><a class="rightMenu-item" href="javascript:rmf.switchReadMode();"><i class="fa-solid fa-book"></i><span>阅读模式</span></a></div></div></body></html>
+<section id="comments"><h2>评论</h2><div id="twikoo">正在加载评论…</div></section>
+</section>
+<aside class="card side contents"><h3><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-list-tree"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 5h13" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="M3 10a2 2 0 0 0 2 2h3" />
+  <path d="M3 5v12a2 2 0 0 0 2 2h3" />
+</svg>
+ 文章目录</h3><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#MyBoy%E6%A1%8C%E9%9D%A2%E5%85%BB%E6%88%90%E5%BC%8F%E7%94%B7%E5%AD%A9"><span class="toc-text">MyBoy桌面养成式男孩</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B"><span class="toc-text">简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%9F%E8%83%BD"><span class="toc-text">功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%95%8C%E9%9D%A2"><span class="toc-text">界面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85"><span class="toc-text">安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%93%E5%8C%85"><span class="toc-text">打包</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E8%A1%8C"><span class="toc-text">运行</span></a></li></ol></li></ol></aside></div>
+</main>
+<footer class="wrap">© 2025 – 2026 Lyle　·　Hexo / Horizon
+<span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv"></span></span> <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span></span>
+<button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
+<dialog id="finder"><form method="dialog"><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索文章"><button>关闭</button></form><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="查看大图"><img alt=""></dialog>
+<div id="context" class="popup" hidden><div><button data-act="back">←</button><button data-act="reload">↻</button><button data-act="forward">→</button><a href="/">首页</a></div><button data-act="copy">复制选中内容</button><button data-act="mode">昼夜切换</button><button data-act="focus">阅读模式</button></div>
+<div class="dock"><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg>
+</button><button id="audio" aria-label="播放音乐"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" />
+</svg>
+</button></div>
+<div id="player"></div><progress max="1" value="0"></progress>
+</body></html>
