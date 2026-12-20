@@ -4,13 +4,14 @@
 <meta name="referrer" content="no-referrer">
 <title>（C++）提高编程 · OneMe.Log</title>
 <meta name="description" content="从函数模板、类模板到 STL 容器与算法，通过代码示例理解 C++ 泛型编程。">
+<link rel="alternate" type="application/atom+xml" title="OneMe.Log" href="/atom.xml">
 <link rel="canonical" href="https://ylm1379239710.github.io/2025/12/10/C++%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B/index.html"><link rel="icon" href="/coast.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 
-<script>document.documentElement.dataset.mode=localStorage.mode||'light'</script>
+<script>try{document.documentElement.dataset.mode=localStorage.mode||'light'}catch{}</script>
 <link rel="stylesheet" href="/github-dark.min.css"><link rel="stylesheet" href="/APlayer.min.css"><link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/coast.css">
-<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/app.js"></script>
+<link rel="stylesheet" href="/coast.css"><link rel="stylesheet" href="/journal.css">
+<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/reader.js"></script><script defer src="/app.js"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body data-twikoo="https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo" data-count="true" data-playlist="602323472">
 <header><div class="wrap bar">
@@ -75,7 +76,7 @@
 
 <a href="/about/">关于</a>
 </nav>
-<div class="actions"><button id="search" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="actions"><button id="search" title="搜索文章 (Ctrl + K)" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-search"
   xmlns="http://www.w3.org/2000/svg"
@@ -90,6 +91,21 @@
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
+</svg>
+</button><button id="shelf" title="收藏与阅读记录" aria-label="收藏与阅读记录" aria-haspopup="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
 </svg>
 </button><button id="mode" aria-label="切换主题"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
@@ -148,11 +164,70 @@
 </svg>
 </button></div>
 </div></header>
-<main class="wrap"><div class="columns post"><section class="card paper">
-<div class="meta"><a href="/categories/C/"><b>C++</b></a> · 2025-12-10 · 更新于 2025-12-10</div>
-<h1>（C++）提高编程</h1>
-<div class="meta">Lyle　90131 字　约 226 分钟 <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
-<button data-act="focus">阅读模式</button> <a href="#comments">评论 ↓</a></div>
+<main class="wrap">
+<div class="columns post" data-path="/2025/12/10/C++%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B/"><section class="card paper">
+<div class="post-head">
+  <div class="meta"><a href="/categories/C/"><b>C++</b></a> <time>2025.12.10</time>
+  
+  </div>
+  <h1>（C++）提高编程</h1>
+  <div class="byline"><a href="/about/"><img src="/img/avatar.jpg" alt="">Lyle</a>
+    <span>90,131 字</span><span>约 226 分钟</span>
+    <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
+  </div>
+  <div class="meta reading-tools">
+    <button class="save" data-save="/2025/12/10/C++%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B/" data-title="（C++）提高编程" aria-pressed="false"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ <span>收藏</span></button>
+    <button data-act="focus"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+ <span>阅读模式</span></button>
+    <a href="#comments"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg>
+ 评论</a>
+    <div class="resize"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div>
+  </div>
+</div>
 <p class="notice" data-date="2025-12-09T16:00:00.000Z" hidden></p>
 <article><h1 id="C-提高编程"><a href="#C-提高编程" class="headerlink" title="C++提高编程"></a>C++提高编程</h1><ul>
 <li>本阶段主要针对C++&#x3D;&#x3D;泛型编程&#x3D;&#x3D;和&#x3D;&#x3D;STL&#x3D;&#x3D;技术做详细讲解，探讨C++更深层的使用</li>
@@ -1960,11 +2035,78 @@
 <li>set_difference返回值既是差集中最后一个元素的位置</li>
 </ul>
 </article>
+
 <div class="chips"><a href="/tags/C/"># C++</a><a href="/tags/%E5%AD%A6%E4%B9%A0/"># 学习</a></div>
-<p class="notice">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
-<a class="row" href="/2026/03/04/%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89/"><small>上一篇</small>小说语音阅读器（听小说）</a><a class="row" href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/"><small>下一篇</small>（C++）核心编程</a>
+<p class="notice credits">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
+<div class="neighbors">
+<a href="/2026/03/04/%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89/"><small>上一篇</small>小说语音阅读器（听小说）</a><a href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/"><small>下一篇</small>（C++）核心编程</a>
+</div>
 <h3>相关阅读</h3>
-<a class="row" href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/">（C++）核心编程</a><a class="row" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/">（C++）基础入门</a><a class="row" href="/2025/06/01/%EF%BC%88ROS%EF%BC%89%E7%AC%AC4%E7%AB%A0%20ROS%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86/">(ROS)第4章 ROS运行管理</a><a class="row" href="/2025/05/28/%EF%BC%88ROS%EF%BC%89%E7%AC%AC3%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E8%BF%9B%E9%98%B6%E2%80%94%E2%80%94%E5%B8%B8%E7%94%A8API/">(ROS)第3章 ROS通信机制进阶——常用API</a>
+<a class="row" href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/">（C++）核心编程<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/">（C++）基础入门<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/05/14/3.%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2-%E5%8A%9B%E6%89%A3/">3.无重复字符的最长子串 - 力扣<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/05/13/2.%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0-%E5%8A%9B%E6%89%A3/">2.两数相加 - 力扣<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
 <section id="comments"><h2>评论</h2><div id="twikoo">正在加载评论…</div></section>
 </section>
 <aside class="card side contents"><h3><!-- @license lucide-static v1.94.0 - ISC -->
@@ -1986,15 +2128,160 @@
   <path d="M3 10a2 2 0 0 0 2 2h3" />
   <path d="M3 5v12a2 2 0 0 0 2 2h3" />
 </svg>
- 文章目录</h3><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#C-%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B"><span class="toc-text">C++提高编程</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%A8%A1%E6%9D%BF"><span class="toc-text">1 模板</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E6%A8%A1%E6%9D%BF%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-text">1.1 模板的概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF"><span class="toc-text">1.2 函数模板</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-1-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E8%AF%AD%E6%B3%95"><span class="toc-text">1.2.1 函数模板语法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-2-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">1.2.2 函数模板注意事项</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-3-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E6%A1%88%E4%BE%8B"><span class="toc-text">1.2.3 函数模板案例</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-4-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">1.2.4 普通函数与函数模板的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-5-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E7%9A%84%E8%B0%83%E7%94%A8%E8%A7%84%E5%88%99"><span class="toc-text">1.2.5 普通函数与函数模板的调用规则</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-6-%E6%A8%A1%E6%9D%BF%E7%9A%84%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-text">1.2.6 模板的局限性</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E7%B1%BB%E6%A8%A1%E6%9D%BF"><span class="toc-text">1.3 类模板</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-1-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E8%AF%AD%E6%B3%95"><span class="toc-text">1.3.1 类模板语法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-2-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E5%8C%BA%E5%88%AB"><span class="toc-text">1.3.2 类模板与函数模板区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-3-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%AD%E6%88%90%E5%91%98%E5%87%BD%E6%95%B0%E5%88%9B%E5%BB%BA%E6%97%B6%E6%9C%BA"><span class="toc-text">1.3.3 类模板中成员函数创建时机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-4-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E5%AF%B9%E8%B1%A1%E5%81%9A%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0"><span class="toc-text">1.3.4 类模板对象做函数参数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-5-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%A7%E6%89%BF"><span class="toc-text">1.3.5 类模板与继承</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-6-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E6%88%90%E5%91%98%E5%87%BD%E6%95%B0%E7%B1%BB%E5%A4%96%E5%AE%9E%E7%8E%B0"><span class="toc-text">1.3.6 类模板成员函数类外实现</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-7-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E5%88%86%E6%96%87%E4%BB%B6%E7%BC%96%E5%86%99"><span class="toc-text">1.3.7 类模板分文件编写</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-8-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%8F%8B%E5%85%83"><span class="toc-text">1.3.8 类模板与友元</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-9-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E6%A1%88%E4%BE%8B"><span class="toc-text">1.3.9 类模板案例</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-STL%E5%88%9D%E8%AF%86"><span class="toc-text">2 STL初识</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-STL%E7%9A%84%E8%AF%9E%E7%94%9F"><span class="toc-text">2.1 STL的诞生</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-STL%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">2.2 STL基本概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-STL%E5%85%AD%E5%A4%A7%E7%BB%84%E4%BB%B6"><span class="toc-text">2.3 STL六大组件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-STL%E4%B8%AD%E5%AE%B9%E5%99%A8%E3%80%81%E7%AE%97%E6%B3%95%E3%80%81%E8%BF%AD%E4%BB%A3%E5%99%A8"><span class="toc-text">2.4 STL中容器、算法、迭代器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E5%AE%B9%E5%99%A8%E7%AE%97%E6%B3%95%E8%BF%AD%E4%BB%A3%E5%99%A8%E5%88%9D%E8%AF%86"><span class="toc-text">2.5 容器算法迭代器初识</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-1-vector%E5%AD%98%E6%94%BE%E5%86%85%E7%BD%AE%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">2.5.1 vector存放内置数据类型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-2-Vector%E5%AD%98%E6%94%BE%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">2.5.2 Vector存放自定义数据类型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-3-Vector%E5%AE%B9%E5%99%A8%E5%B5%8C%E5%A5%97%E5%AE%B9%E5%99%A8"><span class="toc-text">2.5.3 Vector容器嵌套容器</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-STL-%E5%B8%B8%E7%94%A8%E5%AE%B9%E5%99%A8"><span class="toc-text">3 STL- 常用容器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-string%E5%AE%B9%E5%99%A8"><span class="toc-text">3.1 string容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-1-string%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.1.1 string基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-2-string%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.1.2 string构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-3-string%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.1.3 string赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-4-string%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-text">3.1.4 string字符串拼接</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-5-string%E6%9F%A5%E6%89%BE%E5%92%8C%E6%9B%BF%E6%8D%A2"><span class="toc-text">3.1.5 string查找和替换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-6-string%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%AF%94%E8%BE%83"><span class="toc-text">3.1.6 string字符串比较</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-7-string%E5%AD%97%E7%AC%A6%E5%AD%98%E5%8F%96"><span class="toc-text">3.1.7 string字符存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-8-string%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.1.8 string插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-9-string%E5%AD%90%E4%B8%B2"><span class="toc-text">3.1.9 string子串</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-vector%E5%AE%B9%E5%99%A8"><span class="toc-text">3.2 vector容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-1-vector%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.2.1 vector基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-2-vector%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.2.2 vector构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-3-vector%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.2.3 vector赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-4-vector%E5%AE%B9%E9%87%8F%E5%92%8C%E5%A4%A7%E5%B0%8F"><span class="toc-text">3.2.4 vector容量和大小</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-5-vector%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.2.5 vector插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-6-vector%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.2.6 vector数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-7-vector%E4%BA%92%E6%8D%A2%E5%AE%B9%E5%99%A8"><span class="toc-text">3.2.7 vector互换容器</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-8-vector%E9%A2%84%E7%95%99%E7%A9%BA%E9%97%B4"><span class="toc-text">3.2.8 vector预留空间</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-deque%E5%AE%B9%E5%99%A8"><span class="toc-text">3.3 deque容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-1-deque%E5%AE%B9%E5%99%A8%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.3.1 deque容器基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-2-deque%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.3.2 deque构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-3-deque%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.3.3 deque赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-4-deque%E5%A4%A7%E5%B0%8F%E6%93%8D%E4%BD%9C"><span class="toc-text">3.3.4 deque大小操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-5-deque-%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.3.5 deque 插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-6-deque-%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.3.6 deque 数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-7-deque-%E6%8E%92%E5%BA%8F"><span class="toc-text">3.3.7 deque 排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E6%A1%88%E4%BE%8B-%E8%AF%84%E5%A7%94%E6%89%93%E5%88%86"><span class="toc-text">3.4 案例-评委打分</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-1-%E6%A1%88%E4%BE%8B%E6%8F%8F%E8%BF%B0"><span class="toc-text">3.4.1 案例描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-2-%E5%AE%9E%E7%8E%B0%E6%AD%A5%E9%AA%A4"><span class="toc-text">3.4.2 实现步骤</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-stack%E5%AE%B9%E5%99%A8"><span class="toc-text">3.5 stack容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-5-1-stack-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.5.1 stack 基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-5-2-stack-%E5%B8%B8%E7%94%A8%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.5.2 stack 常用接口</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-queue-%E5%AE%B9%E5%99%A8"><span class="toc-text">3.6 queue 容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-6-1-queue-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.6.1 queue 基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-6-2-queue-%E5%B8%B8%E7%94%A8%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.6.2 queue 常用接口</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-list%E5%AE%B9%E5%99%A8"><span class="toc-text">3.7 list容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-1-list%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.7.1 list基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-2-list%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.7.2 list构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-3-list-%E8%B5%8B%E5%80%BC%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.7.3 list 赋值和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-4-list-%E5%A4%A7%E5%B0%8F%E6%93%8D%E4%BD%9C"><span class="toc-text">3.7.4 list 大小操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-5-list-%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.7.5 list 插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-6-list-%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.7.6 list 数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-7-list-%E5%8F%8D%E8%BD%AC%E5%92%8C%E6%8E%92%E5%BA%8F"><span class="toc-text">3.7.7 list 反转和排序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-8-%E6%8E%92%E5%BA%8F%E6%A1%88%E4%BE%8B"><span class="toc-text">3.7.8 排序案例</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-set-multiset-%E5%AE%B9%E5%99%A8"><span class="toc-text">3.8 set&#x2F; multiset 容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-1-set%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.8.1 set基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-2-set%E6%9E%84%E9%80%A0%E5%92%8C%E8%B5%8B%E5%80%BC"><span class="toc-text">3.8.2 set构造和赋值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-3-set%E5%A4%A7%E5%B0%8F%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.8.3 set大小和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-4-set%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.8.4 set插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-5-set%E6%9F%A5%E6%89%BE%E5%92%8C%E7%BB%9F%E8%AE%A1"><span class="toc-text">3.8.5 set查找和统计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-6-set%E5%92%8Cmultiset%E5%8C%BA%E5%88%AB"><span class="toc-text">3.8.6 set和multiset区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-7-pair%E5%AF%B9%E7%BB%84%E5%88%9B%E5%BB%BA"><span class="toc-text">3.8.7 pair对组创建</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-8-set%E5%AE%B9%E5%99%A8%E6%8E%92%E5%BA%8F"><span class="toc-text">3.8.8 set容器排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-map-multimap%E5%AE%B9%E5%99%A8"><span class="toc-text">3.9 map&#x2F; multimap容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-1-map%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.9.1 map基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-2-map%E6%9E%84%E9%80%A0%E5%92%8C%E8%B5%8B%E5%80%BC"><span class="toc-text">3.9.2 map构造和赋值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-3-map%E5%A4%A7%E5%B0%8F%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.9.3 map大小和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-4-map%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.9.4 map插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-5-map%E6%9F%A5%E6%89%BE%E5%92%8C%E7%BB%9F%E8%AE%A1"><span class="toc-text">3.9.5 map查找和统计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-6-map%E5%AE%B9%E5%99%A8%E6%8E%92%E5%BA%8F"><span class="toc-text">3.9.6 map容器排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-10-%E6%A1%88%E4%BE%8B-%E5%91%98%E5%B7%A5%E5%88%86%E7%BB%84"><span class="toc-text">3.10 案例-员工分组</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-10-1-%E6%A1%88%E4%BE%8B%E6%8F%8F%E8%BF%B0"><span class="toc-text">3.10.1 案例描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-10-2-%E5%AE%9E%E7%8E%B0%E6%AD%A5%E9%AA%A4"><span class="toc-text">3.10.2 实现步骤</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-STL-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4 STL- 函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4.1 函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-1-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E6%A6%82%E5%BF%B5"><span class="toc-text">4.1.1 函数对象概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-2-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E4%BD%BF%E7%94%A8"><span class="toc-text">4.1.2 函数对象使用</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2 谓词</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-1-%E8%B0%93%E8%AF%8D%E6%A6%82%E5%BF%B5"><span class="toc-text">4.2.1 谓词概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-2-%E4%B8%80%E5%85%83%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2.2 一元谓词</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-3-%E4%BA%8C%E5%85%83%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2.3 二元谓词</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%86%85%E5%BB%BA%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4.3 内建函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-1-%E5%86%85%E5%BB%BA%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E6%84%8F%E4%B9%89"><span class="toc-text">4.3.1 内建函数对象意义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-2-%E7%AE%97%E6%9C%AF%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.2 算术仿函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-3-%E5%85%B3%E7%B3%BB%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.3 关系仿函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-4-%E9%80%BB%E8%BE%91%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.4 逻辑仿函数</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-STL-%E5%B8%B8%E7%94%A8%E7%AE%97%E6%B3%95"><span class="toc-text">5 STL- 常用算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%B8%B8%E7%94%A8%E9%81%8D%E5%8E%86%E7%AE%97%E6%B3%95"><span class="toc-text">5.1 常用遍历算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-1-for-each"><span class="toc-text">5.1.1 for_each</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-2-transform"><span class="toc-text">5.1.2 transform</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%B8%B8%E7%94%A8%E6%9F%A5%E6%89%BE%E7%AE%97%E6%B3%95"><span class="toc-text">5.2 常用查找算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-1-find"><span class="toc-text">5.2.1 find</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-2-find-if"><span class="toc-text">5.2.2 find_if</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-3-adjacent-find"><span class="toc-text">5.2.3 adjacent_find</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-4-binary-search"><span class="toc-text">5.2.4 binary_search</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-5-count"><span class="toc-text">5.2.5 count</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-6-count-if"><span class="toc-text">5.2.6 count_if</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E5%B8%B8%E7%94%A8%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95"><span class="toc-text">5.3 常用排序算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-1-sort"><span class="toc-text">5.3.1 sort</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-2-random-shuffle"><span class="toc-text">5.3.2 random_shuffle</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-3-merge"><span class="toc-text">5.3.3 merge</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-4-reverse"><span class="toc-text">5.3.4 reverse</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E5%B8%B8%E7%94%A8%E6%8B%B7%E8%B4%9D%E5%92%8C%E6%9B%BF%E6%8D%A2%E7%AE%97%E6%B3%95"><span class="toc-text">5.4 常用拷贝和替换算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-1-copy"><span class="toc-text">5.4.1 copy</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-2-replace"><span class="toc-text">5.4.2 replace</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-3-replace-if"><span class="toc-text">5.4.3 replace_if</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-4-swap"><span class="toc-text">5.4.4 swap</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E5%B8%B8%E7%94%A8%E7%AE%97%E6%9C%AF%E7%94%9F%E6%88%90%E7%AE%97%E6%B3%95"><span class="toc-text">5.5 常用算术生成算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-5-1-accumulate"><span class="toc-text">5.5.1 accumulate</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-5-2-fill"><span class="toc-text">5.5.2 fill</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-%E5%B8%B8%E7%94%A8%E9%9B%86%E5%90%88%E7%AE%97%E6%B3%95"><span class="toc-text">5.6 常用集合算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-1-set-intersection"><span class="toc-text">5.6.1 set_intersection</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-2-set-union"><span class="toc-text">5.6.2 set_union</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-3-set-difference"><span class="toc-text">5.6.3 set_difference</span></a></li></ol></li></ol></li></ol></li></ol></aside></div>
+ 文章目录 <small id="percent">0%</small></h3><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#C-%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B"><span class="toc-text">C++提高编程</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%A8%A1%E6%9D%BF"><span class="toc-text">1 模板</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E6%A8%A1%E6%9D%BF%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-text">1.1 模板的概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF"><span class="toc-text">1.2 函数模板</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-1-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E8%AF%AD%E6%B3%95"><span class="toc-text">1.2.1 函数模板语法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-2-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">1.2.2 函数模板注意事项</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-3-%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E6%A1%88%E4%BE%8B"><span class="toc-text">1.2.3 函数模板案例</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-4-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">1.2.4 普通函数与函数模板的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-5-%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E7%9A%84%E8%B0%83%E7%94%A8%E8%A7%84%E5%88%99"><span class="toc-text">1.2.5 普通函数与函数模板的调用规则</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-6-%E6%A8%A1%E6%9D%BF%E7%9A%84%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-text">1.2.6 模板的局限性</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E7%B1%BB%E6%A8%A1%E6%9D%BF"><span class="toc-text">1.3 类模板</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-1-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E8%AF%AD%E6%B3%95"><span class="toc-text">1.3.1 类模板语法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-2-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%87%BD%E6%95%B0%E6%A8%A1%E6%9D%BF%E5%8C%BA%E5%88%AB"><span class="toc-text">1.3.2 类模板与函数模板区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-3-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%AD%E6%88%90%E5%91%98%E5%87%BD%E6%95%B0%E5%88%9B%E5%BB%BA%E6%97%B6%E6%9C%BA"><span class="toc-text">1.3.3 类模板中成员函数创建时机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-4-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E5%AF%B9%E8%B1%A1%E5%81%9A%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0"><span class="toc-text">1.3.4 类模板对象做函数参数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-5-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%A7%E6%89%BF"><span class="toc-text">1.3.5 类模板与继承</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-6-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E6%88%90%E5%91%98%E5%87%BD%E6%95%B0%E7%B1%BB%E5%A4%96%E5%AE%9E%E7%8E%B0"><span class="toc-text">1.3.6 类模板成员函数类外实现</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-7-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E5%88%86%E6%96%87%E4%BB%B6%E7%BC%96%E5%86%99"><span class="toc-text">1.3.7 类模板分文件编写</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-8-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%8F%8B%E5%85%83"><span class="toc-text">1.3.8 类模板与友元</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-9-%E7%B1%BB%E6%A8%A1%E6%9D%BF%E6%A1%88%E4%BE%8B"><span class="toc-text">1.3.9 类模板案例</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-STL%E5%88%9D%E8%AF%86"><span class="toc-text">2 STL初识</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-STL%E7%9A%84%E8%AF%9E%E7%94%9F"><span class="toc-text">2.1 STL的诞生</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-STL%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">2.2 STL基本概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-STL%E5%85%AD%E5%A4%A7%E7%BB%84%E4%BB%B6"><span class="toc-text">2.3 STL六大组件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-STL%E4%B8%AD%E5%AE%B9%E5%99%A8%E3%80%81%E7%AE%97%E6%B3%95%E3%80%81%E8%BF%AD%E4%BB%A3%E5%99%A8"><span class="toc-text">2.4 STL中容器、算法、迭代器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-%E5%AE%B9%E5%99%A8%E7%AE%97%E6%B3%95%E8%BF%AD%E4%BB%A3%E5%99%A8%E5%88%9D%E8%AF%86"><span class="toc-text">2.5 容器算法迭代器初识</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-1-vector%E5%AD%98%E6%94%BE%E5%86%85%E7%BD%AE%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">2.5.1 vector存放内置数据类型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-2-Vector%E5%AD%98%E6%94%BE%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">2.5.2 Vector存放自定义数据类型</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5-3-Vector%E5%AE%B9%E5%99%A8%E5%B5%8C%E5%A5%97%E5%AE%B9%E5%99%A8"><span class="toc-text">2.5.3 Vector容器嵌套容器</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-STL-%E5%B8%B8%E7%94%A8%E5%AE%B9%E5%99%A8"><span class="toc-text">3 STL- 常用容器</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-string%E5%AE%B9%E5%99%A8"><span class="toc-text">3.1 string容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-1-string%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.1.1 string基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-2-string%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.1.2 string构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-3-string%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.1.3 string赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-4-string%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5"><span class="toc-text">3.1.4 string字符串拼接</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-5-string%E6%9F%A5%E6%89%BE%E5%92%8C%E6%9B%BF%E6%8D%A2"><span class="toc-text">3.1.5 string查找和替换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-6-string%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%AF%94%E8%BE%83"><span class="toc-text">3.1.6 string字符串比较</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-7-string%E5%AD%97%E7%AC%A6%E5%AD%98%E5%8F%96"><span class="toc-text">3.1.7 string字符存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-8-string%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.1.8 string插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-9-string%E5%AD%90%E4%B8%B2"><span class="toc-text">3.1.9 string子串</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-vector%E5%AE%B9%E5%99%A8"><span class="toc-text">3.2 vector容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-1-vector%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.2.1 vector基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-2-vector%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.2.2 vector构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-3-vector%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.2.3 vector赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-4-vector%E5%AE%B9%E9%87%8F%E5%92%8C%E5%A4%A7%E5%B0%8F"><span class="toc-text">3.2.4 vector容量和大小</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-5-vector%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.2.5 vector插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-6-vector%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.2.6 vector数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-7-vector%E4%BA%92%E6%8D%A2%E5%AE%B9%E5%99%A8"><span class="toc-text">3.2.7 vector互换容器</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-8-vector%E9%A2%84%E7%95%99%E7%A9%BA%E9%97%B4"><span class="toc-text">3.2.8 vector预留空间</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-deque%E5%AE%B9%E5%99%A8"><span class="toc-text">3.3 deque容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-1-deque%E5%AE%B9%E5%99%A8%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.3.1 deque容器基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-2-deque%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.3.2 deque构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-3-deque%E8%B5%8B%E5%80%BC%E6%93%8D%E4%BD%9C"><span class="toc-text">3.3.3 deque赋值操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-4-deque%E5%A4%A7%E5%B0%8F%E6%93%8D%E4%BD%9C"><span class="toc-text">3.3.4 deque大小操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-5-deque-%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.3.5 deque 插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-6-deque-%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.3.6 deque 数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-7-deque-%E6%8E%92%E5%BA%8F"><span class="toc-text">3.3.7 deque 排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E6%A1%88%E4%BE%8B-%E8%AF%84%E5%A7%94%E6%89%93%E5%88%86"><span class="toc-text">3.4 案例-评委打分</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-1-%E6%A1%88%E4%BE%8B%E6%8F%8F%E8%BF%B0"><span class="toc-text">3.4.1 案例描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-2-%E5%AE%9E%E7%8E%B0%E6%AD%A5%E9%AA%A4"><span class="toc-text">3.4.2 实现步骤</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-stack%E5%AE%B9%E5%99%A8"><span class="toc-text">3.5 stack容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-5-1-stack-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.5.1 stack 基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-5-2-stack-%E5%B8%B8%E7%94%A8%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.5.2 stack 常用接口</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-queue-%E5%AE%B9%E5%99%A8"><span class="toc-text">3.6 queue 容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-6-1-queue-%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.6.1 queue 基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-6-2-queue-%E5%B8%B8%E7%94%A8%E6%8E%A5%E5%8F%A3"><span class="toc-text">3.6.2 queue 常用接口</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-list%E5%AE%B9%E5%99%A8"><span class="toc-text">3.7 list容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-1-list%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.7.1 list基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-2-list%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="toc-text">3.7.2 list构造函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-3-list-%E8%B5%8B%E5%80%BC%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.7.3 list 赋值和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-4-list-%E5%A4%A7%E5%B0%8F%E6%93%8D%E4%BD%9C"><span class="toc-text">3.7.4 list 大小操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-5-list-%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.7.5 list 插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-6-list-%E6%95%B0%E6%8D%AE%E5%AD%98%E5%8F%96"><span class="toc-text">3.7.6 list 数据存取</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-7-list-%E5%8F%8D%E8%BD%AC%E5%92%8C%E6%8E%92%E5%BA%8F"><span class="toc-text">3.7.7 list 反转和排序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-7-8-%E6%8E%92%E5%BA%8F%E6%A1%88%E4%BE%8B"><span class="toc-text">3.7.8 排序案例</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-set-multiset-%E5%AE%B9%E5%99%A8"><span class="toc-text">3.8 set&#x2F; multiset 容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-1-set%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.8.1 set基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-2-set%E6%9E%84%E9%80%A0%E5%92%8C%E8%B5%8B%E5%80%BC"><span class="toc-text">3.8.2 set构造和赋值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-3-set%E5%A4%A7%E5%B0%8F%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.8.3 set大小和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-4-set%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.8.4 set插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-5-set%E6%9F%A5%E6%89%BE%E5%92%8C%E7%BB%9F%E8%AE%A1"><span class="toc-text">3.8.5 set查找和统计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-6-set%E5%92%8Cmultiset%E5%8C%BA%E5%88%AB"><span class="toc-text">3.8.6 set和multiset区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-7-pair%E5%AF%B9%E7%BB%84%E5%88%9B%E5%BB%BA"><span class="toc-text">3.8.7 pair对组创建</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-8-8-set%E5%AE%B9%E5%99%A8%E6%8E%92%E5%BA%8F"><span class="toc-text">3.8.8 set容器排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-map-multimap%E5%AE%B9%E5%99%A8"><span class="toc-text">3.9 map&#x2F; multimap容器</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-1-map%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-text">3.9.1 map基本概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-2-map%E6%9E%84%E9%80%A0%E5%92%8C%E8%B5%8B%E5%80%BC"><span class="toc-text">3.9.2 map构造和赋值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-3-map%E5%A4%A7%E5%B0%8F%E5%92%8C%E4%BA%A4%E6%8D%A2"><span class="toc-text">3.9.3 map大小和交换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-4-map%E6%8F%92%E5%85%A5%E5%92%8C%E5%88%A0%E9%99%A4"><span class="toc-text">3.9.4 map插入和删除</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-5-map%E6%9F%A5%E6%89%BE%E5%92%8C%E7%BB%9F%E8%AE%A1"><span class="toc-text">3.9.5 map查找和统计</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-9-6-map%E5%AE%B9%E5%99%A8%E6%8E%92%E5%BA%8F"><span class="toc-text">3.9.6 map容器排序</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-10-%E6%A1%88%E4%BE%8B-%E5%91%98%E5%B7%A5%E5%88%86%E7%BB%84"><span class="toc-text">3.10 案例-员工分组</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-10-1-%E6%A1%88%E4%BE%8B%E6%8F%8F%E8%BF%B0"><span class="toc-text">3.10.1 案例描述</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-10-2-%E5%AE%9E%E7%8E%B0%E6%AD%A5%E9%AA%A4"><span class="toc-text">3.10.2 实现步骤</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-STL-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4 STL- 函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4.1 函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-1-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E6%A6%82%E5%BF%B5"><span class="toc-text">4.1.1 函数对象概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-2-%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E4%BD%BF%E7%94%A8"><span class="toc-text">4.1.2 函数对象使用</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2 谓词</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-1-%E8%B0%93%E8%AF%8D%E6%A6%82%E5%BF%B5"><span class="toc-text">4.2.1 谓词概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-2-%E4%B8%80%E5%85%83%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2.2 一元谓词</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-3-%E4%BA%8C%E5%85%83%E8%B0%93%E8%AF%8D"><span class="toc-text">4.2.3 二元谓词</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%86%85%E5%BB%BA%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1"><span class="toc-text">4.3 内建函数对象</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-1-%E5%86%85%E5%BB%BA%E5%87%BD%E6%95%B0%E5%AF%B9%E8%B1%A1%E6%84%8F%E4%B9%89"><span class="toc-text">4.3.1 内建函数对象意义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-2-%E7%AE%97%E6%9C%AF%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.2 算术仿函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-3-%E5%85%B3%E7%B3%BB%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.3 关系仿函数</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-4-%E9%80%BB%E8%BE%91%E4%BB%BF%E5%87%BD%E6%95%B0"><span class="toc-text">4.3.4 逻辑仿函数</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-STL-%E5%B8%B8%E7%94%A8%E7%AE%97%E6%B3%95"><span class="toc-text">5 STL- 常用算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%B8%B8%E7%94%A8%E9%81%8D%E5%8E%86%E7%AE%97%E6%B3%95"><span class="toc-text">5.1 常用遍历算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-1-for-each"><span class="toc-text">5.1.1 for_each</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-1-2-transform"><span class="toc-text">5.1.2 transform</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%B8%B8%E7%94%A8%E6%9F%A5%E6%89%BE%E7%AE%97%E6%B3%95"><span class="toc-text">5.2 常用查找算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-1-find"><span class="toc-text">5.2.1 find</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-2-find-if"><span class="toc-text">5.2.2 find_if</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-3-adjacent-find"><span class="toc-text">5.2.3 adjacent_find</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-4-binary-search"><span class="toc-text">5.2.4 binary_search</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-5-count"><span class="toc-text">5.2.5 count</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-2-6-count-if"><span class="toc-text">5.2.6 count_if</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E5%B8%B8%E7%94%A8%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95"><span class="toc-text">5.3 常用排序算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-1-sort"><span class="toc-text">5.3.1 sort</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-2-random-shuffle"><span class="toc-text">5.3.2 random_shuffle</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-3-merge"><span class="toc-text">5.3.3 merge</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-3-4-reverse"><span class="toc-text">5.3.4 reverse</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E5%B8%B8%E7%94%A8%E6%8B%B7%E8%B4%9D%E5%92%8C%E6%9B%BF%E6%8D%A2%E7%AE%97%E6%B3%95"><span class="toc-text">5.4 常用拷贝和替换算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-1-copy"><span class="toc-text">5.4.1 copy</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-2-replace"><span class="toc-text">5.4.2 replace</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-3-replace-if"><span class="toc-text">5.4.3 replace_if</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-4-4-swap"><span class="toc-text">5.4.4 swap</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E5%B8%B8%E7%94%A8%E7%AE%97%E6%9C%AF%E7%94%9F%E6%88%90%E7%AE%97%E6%B3%95"><span class="toc-text">5.5 常用算术生成算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-5-1-accumulate"><span class="toc-text">5.5.1 accumulate</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-5-2-fill"><span class="toc-text">5.5.2 fill</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-%E5%B8%B8%E7%94%A8%E9%9B%86%E5%90%88%E7%AE%97%E6%B3%95"><span class="toc-text">5.6 常用集合算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-1-set-intersection"><span class="toc-text">5.6.1 set_intersection</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-2-set-union"><span class="toc-text">5.6.2 set_union</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-6-3-set-difference"><span class="toc-text">5.6.3 set_difference</span></a></li></ol></li></ol></li></ol></li></ol></aside>
+</div>
 </main>
 <footer class="wrap">© 2025 – 2026 Lyle　·　Hexo / Horizon
 <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv"></span></span> <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span></span>
-<button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
-<dialog id="finder"><form method="dialog"><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索文章"><button>关闭</button></form><div id="matches"></div></dialog>
+<a class="feed" target="_blank" href="/atom.xml"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-rss"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+ 订阅</a><button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
+<dialog id="finder" aria-label="搜索文章">
+  <form method="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索文章、分类、标签或正文…" aria-label="搜索文章" autocomplete="off"><button aria-label="关闭搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+  <div class="results-meta"><span id="total" role="status"></span><span>↑ ↓ 选择　Enter 打开</span></div><div id="matches"></div>
+</dialog>
+<dialog id="library" aria-label="我的阅读">
+  <div class="dialog-title"><h2>我的阅读</h2><button aria-label="关闭" data-close><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+  <div class="shelf-tabs"><button data-list="saved"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ 收藏</button><button data-list="recent"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
+ 最近阅读</button></div>
+  <div id="shelf-list"></div>
+  <div class="library-foot"><small>仅保存在当前浏览器</small><button id="clear-recent" hidden>清空记录</button></div>
+</dialog>
+<div id="flash" role="status" hidden></div>
 <dialog id="zoom" aria-label="查看大图"><img alt=""></dialog>
 <div id="context" class="popup" hidden><div><button data-act="back">←</button><button data-act="reload">↻</button><button data-act="forward">→</button><a href="/">首页</a></div><button data-act="copy">复制选中内容</button><button data-act="mode">昼夜切换</button><button data-act="focus">阅读模式</button></div>
-<div class="dock"><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="dock"><button id="toc-open" aria-label="打开文章目录" title="文章目录" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-list-tree"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 5h13" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="M3 10a2 2 0 0 0 2 2h3" />
+  <path d="M3 5v12a2 2 0 0 0 2 2h3" />
+</svg>
+</button><button id="unfocus" aria-label="退出阅读模式" title="退出阅读模式" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-minimize-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m14 10 7-7" />
+  <path d="M20 10h-6V4" />
+  <path d="m3 21 7-7" />
+  <path d="M4 14h6v6" />
+</svg>
+</button><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"

@@ -4,13 +4,14 @@
 <meta name="referrer" content="no-referrer">
 <title>(ROS)第2章 ROS通信机制——话题通信 · OneMe.Log</title>
 <meta name="description" content="从传感器与运动控制的协作出发，理解 ROS 话题的发布与订阅流程。">
+<link rel="alternate" type="application/atom+xml" title="OneMe.Log" href="/atom.xml">
 <link rel="canonical" href="https://ylm1379239710.github.io/2025/05/14/%EF%BC%88ROS%EF%BC%89%E7%AC%AC2%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1/index.html"><link rel="icon" href="/coast.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 
-<script>document.documentElement.dataset.mode=localStorage.mode||'light'</script>
+<script>try{document.documentElement.dataset.mode=localStorage.mode||'light'}catch{}</script>
 <link rel="stylesheet" href="/github-dark.min.css"><link rel="stylesheet" href="/APlayer.min.css"><link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/coast.css">
-<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/app.js"></script>
+<link rel="stylesheet" href="/coast.css"><link rel="stylesheet" href="/journal.css">
+<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/reader.js"></script><script defer src="/app.js"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body data-twikoo="https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo" data-count="true" data-playlist="602323472">
 <header><div class="wrap bar">
@@ -75,7 +76,7 @@
 
 <a href="/about/">关于</a>
 </nav>
-<div class="actions"><button id="search" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="actions"><button id="search" title="搜索文章 (Ctrl + K)" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-search"
   xmlns="http://www.w3.org/2000/svg"
@@ -90,6 +91,21 @@
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
+</svg>
+</button><button id="shelf" title="收藏与阅读记录" aria-label="收藏与阅读记录" aria-haspopup="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
 </svg>
 </button><button id="mode" aria-label="切换主题"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
@@ -148,11 +164,70 @@
 </svg>
 </button></div>
 </div></header>
-<main class="wrap"><div class="columns post"><section class="card paper">
-<div class="meta"><a href="/categories/ROS/"><b>ROS</b></a> · 2025-05-14 · 更新于 2025-05-14</div>
-<h1>(ROS)第2章 ROS通信机制——话题通信</h1>
-<div class="meta">Lyle　10629 字　约 27 分钟 <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
-<button data-act="focus">阅读模式</button> <a href="#comments">评论 ↓</a></div>
+<main class="wrap">
+<div class="columns post" data-path="/2025/05/14/%EF%BC%88ROS%EF%BC%89%E7%AC%AC2%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1/"><section class="card paper">
+<div class="post-head">
+  <div class="meta"><a href="/categories/ROS/"><b>ROS</b></a> <time>2025.05.14</time>
+  
+  </div>
+  <h1>(ROS)第2章 ROS通信机制——话题通信</h1>
+  <div class="byline"><a href="/about/"><img src="/img/avatar.jpg" alt="">Lyle</a>
+    <span>10,629 字</span><span>约 27 分钟</span>
+    <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv"></span></span>
+  </div>
+  <div class="meta reading-tools">
+    <button class="save" data-save="/2025/05/14/%EF%BC%88ROS%EF%BC%89%E7%AC%AC2%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1/" data-title="(ROS)第2章 ROS通信机制——话题通信" aria-pressed="false"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ <span>收藏</span></button>
+    <button data-act="focus"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+ <span>阅读模式</span></button>
+    <a href="#comments"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg>
+ 评论</a>
+    <div class="resize"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div>
+  </div>
+</div>
 <p class="notice" data-date="2025-05-13T16:00:00.000Z" hidden></p>
 <article><h1 id="第2章-ROS通信机制——话题通信"><a href="#第2章-ROS通信机制——话题通信" class="headerlink" title="第2章 ROS通信机制——话题通信"></a>第2章 ROS通信机制——话题通信</h1><p>在机器人上可能集成各种传感器(雷达、摄像头、GPS…)以及运动控制实现，为了解耦合，在ROS中每一个功能点都是一个单独的进程，每一个进程都是独立运行的。更确切的讲，是进程（也称为Nodes）的分布式框架。因为这些进程甚至还可分布于不同主机，不同主机协同工作，从而分散计算压力。不过随之也有一个问题: 不同的进程是如何通信的？也即不同进程间如何实现数据交换的？在此就需要介绍一下ROS中的通信机制了。</p>
 <p>ROS 中的基本通信机制主要有如下三种实现策略:</p>
@@ -320,11 +395,78 @@
 <li>启动订阅节点。</li>
 </ol>
 </article>
+
 <div class="chips"><a href="/tags/%E5%AD%A6%E4%B9%A0/"># 学习</a><a href="/tags/ROS/"># ROS</a></div>
-<p class="notice">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
-<a class="row" href="/2025/05/14/3.%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2-%E5%8A%9B%E6%89%A3/"><small>上一篇</small>3.无重复字符的最长子串 - 力扣</a><a class="row" href="/2025/05/13/2.%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0-%E5%8A%9B%E6%89%A3/"><small>下一篇</small>2.两数相加 - 力扣</a>
+<p class="notice credits">Lyle · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>　<button data-act="share">复制文章链接</button></p>
+<div class="neighbors">
+<a href="/2025/05/14/3.%E6%97%A0%E9%87%8D%E5%A4%8D%E5%AD%97%E7%AC%A6%E7%9A%84%E6%9C%80%E9%95%BF%E5%AD%90%E4%B8%B2-%E5%8A%9B%E6%89%A3/"><small>上一篇</small>3.无重复字符的最长子串 - 力扣</a><a href="/2025/05/13/2.%E4%B8%A4%E6%95%B0%E7%9B%B8%E5%8A%A0-%E5%8A%9B%E6%89%A3/"><small>下一篇</small>2.两数相加 - 力扣</a>
+</div>
 <h3>相关阅读</h3>
-<a class="row" href="/2025/12/10/C++%E6%8F%90%E9%AB%98%E7%BC%96%E7%A8%8B/">（C++）提高编程</a><a class="row" href="/2025/12/09/C++%E6%A0%B8%E5%BF%83%E7%BC%96%E7%A8%8B/">（C++）核心编程</a><a class="row" href="/2025/12/08/C++%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8/">（C++）基础入门</a><a class="row" href="/2025/06/01/%EF%BC%88ROS%EF%BC%89%E7%AC%AC4%E7%AB%A0%20ROS%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86/">(ROS)第4章 ROS运行管理</a>
+<a class="row" href="/2025/06/01/%EF%BC%88ROS%EF%BC%89%E7%AC%AC4%E7%AB%A0%20ROS%E8%BF%90%E8%A1%8C%E7%AE%A1%E7%90%86/">(ROS)第4章 ROS运行管理<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/05/28/%EF%BC%88ROS%EF%BC%89%E7%AC%AC3%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E8%BF%9B%E9%98%B6%E2%80%94%E2%80%94%E5%B8%B8%E7%94%A8API/">(ROS)第3章 ROS通信机制进阶——常用API<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/05/25/%EF%BC%88ROS%EF%BC%89%E7%AC%AC2%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E5%8F%82%E6%95%B0%E6%9C%8D%E5%8A%A1%E5%99%A8/">(ROS)第2章 ROS通信机制——参数服务器<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a><a class="row" href="/2025/05/25/%EF%BC%88ROS%EF%BC%89%E7%AC%AC2%E7%AB%A0%20ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E4%B8%8E%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E6%AF%94%E8%BE%83/">(ROS)第2章 ROS通信机制——常用命令与通信机制比较<!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
 <section id="comments"><h2>评论</h2><div id="twikoo">正在加载评论…</div></section>
 </section>
 <aside class="card side contents"><h3><!-- @license lucide-static v1.94.0 - ISC -->
@@ -346,15 +488,160 @@
   <path d="M3 10a2 2 0 0 0 2 2h3" />
   <path d="M3 5v12a2 2 0 0 0 2 2h3" />
 </svg>
- 文章目录</h3><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1"><span class="toc-text">第2章 ROS通信机制——话题通信</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1"><span class="toc-text">2.1 话题通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-1-%E7%90%86%E8%AE%BA%E6%A8%A1%E5%9E%8B%EF%BC%9A"><span class="toc-text">2.1.1 理论模型：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-Talker%E6%B3%A8%E5%86%8C"><span class="toc-text">0.Talker注册</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Listener%E6%B3%A8%E5%86%8C"><span class="toc-text">1.Listener注册</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-ROS-Master%E5%AE%9E%E7%8E%B0%E4%BF%A1%E6%81%AF%E5%8C%B9%E9%85%8D"><span class="toc-text">2.ROS Master实现信息匹配</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-Listener%E5%90%91Talker%E5%8F%91%E9%80%81%E8%AF%B7%E6%B1%82"><span class="toc-text">3.Listener向Talker发送请求</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-Talker%E7%A1%AE%E8%AE%A4%E8%AF%B7%E6%B1%82"><span class="toc-text">4.Talker确认请求</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-Listener%E4%B8%8ETalker%E5%BB%BA%E7%AB%8B%E8%BF%9E%E6%8E%A5"><span class="toc-text">5.Listener与Talker建立连接</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-Talker%E5%90%91Listener%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">6.Talker向Listener发送消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F"><span class="toc-text">注意</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-2-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%EF%BC%88C-%EF%BC%89"><span class="toc-text">2.1.2 话题通信（C++）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9publisher-cpp"><span class="toc-text">1.发布方publisher.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9subscriber-cpp"><span class="toc-text">2.订阅方subscriber.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E9%85%8D%E7%BD%AECMakeLists-txt"><span class="toc-text">3.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C"><span class="toc-text">4.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-3-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%EF%BC%88Python%EF%BC%89"><span class="toc-text">2.1.3 话题通信（Python）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-py-py"><span class="toc-text">1.发布方pub_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-py-py"><span class="toc-text">2.订阅方sub_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%B7%BB%E5%8A%A0%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90"><span class="toc-text">3.添加可执行权限</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E9%85%8D%E7%BD%AECMakeLists-txt"><span class="toc-text">4.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C"><span class="toc-text">5.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-4-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg"><span class="toc-text">2.1.4 话题通信自定义msg</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%AE%9A%E4%B9%89msg%E6%96%87%E4%BB%B6"><span class="toc-text">1.定义msg文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">2.编辑配置文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E7%BC%96%E8%AF%91"><span class="toc-text">3.编译</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-5-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg%E8%B0%83%E7%94%A8%EF%BC%88C-%EF%BC%89"><span class="toc-text">2.1.5 话题通信自定义msg调用（C++）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-vscode%E9%85%8D%E7%BD%AE"><span class="toc-text">0.vscode配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-msg-cpp"><span class="toc-text">1.发布方pub_msg.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-msg-cpp"><span class="toc-text">2.订阅方sub_msg.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E9%85%8D%E7%BD%AECMakeLists-txt-1"><span class="toc-text">3.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C-1"><span class="toc-text">4.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-6-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg%E8%B0%83%E7%94%A8%EF%BC%88Python%EF%BC%89"><span class="toc-text">2.1.6 话题通信自定义msg调用（Python）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-vscode%E9%85%8D%E7%BD%AE-1"><span class="toc-text">0.vscode配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-msg-py-py"><span class="toc-text">1.发布方pub_msg_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-msg-py-py"><span class="toc-text">2.订阅方sub_msg_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%9D%83%E9%99%90%E8%AE%BE%E7%BD%AE"><span class="toc-text">3.权限设置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E9%85%8D%E7%BD%AECMakeLists-txt-1"><span class="toc-text">4.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C-1"><span class="toc-text">5.编译执行</span></a></li></ol></li></ol></li></ol></li></ol></aside></div>
+ 文章目录 <small id="percent">0%</small></h3><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-ROS%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6%E2%80%94%E2%80%94%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1"><span class="toc-text">第2章 ROS通信机制——话题通信</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1"><span class="toc-text">2.1 话题通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-1-%E7%90%86%E8%AE%BA%E6%A8%A1%E5%9E%8B%EF%BC%9A"><span class="toc-text">2.1.1 理论模型：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-Talker%E6%B3%A8%E5%86%8C"><span class="toc-text">0.Talker注册</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-Listener%E6%B3%A8%E5%86%8C"><span class="toc-text">1.Listener注册</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-ROS-Master%E5%AE%9E%E7%8E%B0%E4%BF%A1%E6%81%AF%E5%8C%B9%E9%85%8D"><span class="toc-text">2.ROS Master实现信息匹配</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-Listener%E5%90%91Talker%E5%8F%91%E9%80%81%E8%AF%B7%E6%B1%82"><span class="toc-text">3.Listener向Talker发送请求</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-Talker%E7%A1%AE%E8%AE%A4%E8%AF%B7%E6%B1%82"><span class="toc-text">4.Talker确认请求</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-Listener%E4%B8%8ETalker%E5%BB%BA%E7%AB%8B%E8%BF%9E%E6%8E%A5"><span class="toc-text">5.Listener与Talker建立连接</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-Talker%E5%90%91Listener%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">6.Talker向Listener发送消息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F"><span class="toc-text">注意</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-2-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%EF%BC%88C-%EF%BC%89"><span class="toc-text">2.1.2 话题通信（C++）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9publisher-cpp"><span class="toc-text">1.发布方publisher.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9subscriber-cpp"><span class="toc-text">2.订阅方subscriber.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E9%85%8D%E7%BD%AECMakeLists-txt"><span class="toc-text">3.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C"><span class="toc-text">4.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-3-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%EF%BC%88Python%EF%BC%89"><span class="toc-text">2.1.3 话题通信（Python）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-py-py"><span class="toc-text">1.发布方pub_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-py-py"><span class="toc-text">2.订阅方sub_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%B7%BB%E5%8A%A0%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%9D%83%E9%99%90"><span class="toc-text">3.添加可执行权限</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E9%85%8D%E7%BD%AECMakeLists-txt"><span class="toc-text">4.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C"><span class="toc-text">5.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-4-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg"><span class="toc-text">2.1.4 话题通信自定义msg</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%AE%9A%E4%B9%89msg%E6%96%87%E4%BB%B6"><span class="toc-text">1.定义msg文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">2.编辑配置文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E7%BC%96%E8%AF%91"><span class="toc-text">3.编译</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-5-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg%E8%B0%83%E7%94%A8%EF%BC%88C-%EF%BC%89"><span class="toc-text">2.1.5 话题通信自定义msg调用（C++）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-vscode%E9%85%8D%E7%BD%AE"><span class="toc-text">0.vscode配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-msg-cpp"><span class="toc-text">1.发布方pub_msg.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-msg-cpp"><span class="toc-text">2.订阅方sub_msg.cpp</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E9%85%8D%E7%BD%AECMakeLists-txt-1"><span class="toc-text">3.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C-1"><span class="toc-text">4.编译执行</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-6-%E8%AF%9D%E9%A2%98%E9%80%9A%E4%BF%A1%E8%87%AA%E5%AE%9A%E4%B9%89msg%E8%B0%83%E7%94%A8%EF%BC%88Python%EF%BC%89"><span class="toc-text">2.1.6 话题通信自定义msg调用（Python）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#0-vscode%E9%85%8D%E7%BD%AE-1"><span class="toc-text">0.vscode配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%8F%91%E5%B8%83%E6%96%B9pub-msg-py-py"><span class="toc-text">1.发布方pub_msg_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%AE%A2%E9%98%85%E6%96%B9sub-msg-py-py"><span class="toc-text">2.订阅方sub_msg_py.py</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%9D%83%E9%99%90%E8%AE%BE%E7%BD%AE"><span class="toc-text">3.权限设置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E9%85%8D%E7%BD%AECMakeLists-txt-1"><span class="toc-text">4.配置CMakeLists.txt</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E7%BC%96%E8%AF%91%E6%89%A7%E8%A1%8C-1"><span class="toc-text">5.编译执行</span></a></li></ol></li></ol></li></ol></li></ol></aside>
+</div>
 </main>
 <footer class="wrap">© 2025 – 2026 Lyle　·　Hexo / Horizon
 <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv"></span></span> <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span></span>
-<button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
-<dialog id="finder"><form method="dialog"><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索文章"><button>关闭</button></form><div id="matches"></div></dialog>
+<a class="feed" target="_blank" href="/atom.xml"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-rss"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+ 订阅</a><button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
+<dialog id="finder" aria-label="搜索文章">
+  <form method="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索文章、分类、标签或正文…" aria-label="搜索文章" autocomplete="off"><button aria-label="关闭搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+  <div class="results-meta"><span id="total" role="status"></span><span>↑ ↓ 选择　Enter 打开</span></div><div id="matches"></div>
+</dialog>
+<dialog id="library" aria-label="我的阅读">
+  <div class="dialog-title"><h2>我的阅读</h2><button aria-label="关闭" data-close><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+  <div class="shelf-tabs"><button data-list="saved"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ 收藏</button><button data-list="recent"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
+ 最近阅读</button></div>
+  <div id="shelf-list"></div>
+  <div class="library-foot"><small>仅保存在当前浏览器</small><button id="clear-recent" hidden>清空记录</button></div>
+</dialog>
+<div id="flash" role="status" hidden></div>
 <dialog id="zoom" aria-label="查看大图"><img alt=""></dialog>
 <div id="context" class="popup" hidden><div><button data-act="back">←</button><button data-act="reload">↻</button><button data-act="forward">→</button><a href="/">首页</a></div><button data-act="copy">复制选中内容</button><button data-act="mode">昼夜切换</button><button data-act="focus">阅读模式</button></div>
-<div class="dock"><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="dock"><button id="toc-open" aria-label="打开文章目录" title="文章目录" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-list-tree"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 5h13" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="M3 10a2 2 0 0 0 2 2h3" />
+  <path d="M3 5v12a2 2 0 0 0 2 2h3" />
+</svg>
+</button><button id="unfocus" aria-label="退出阅读模式" title="退出阅读模式" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-minimize-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m14 10 7-7" />
+  <path d="M20 10h-6V4" />
+  <path d="m3 21 7-7" />
+  <path d="M4 14h6v6" />
+</svg>
+</button><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"

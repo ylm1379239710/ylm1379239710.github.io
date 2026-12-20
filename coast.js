@@ -1,5 +1,6 @@
 window.mountCoast = function mountCoast(scene) {
   if (!scene) return
+  mountPostcard(scene,document.getElementById('postcard'))
   const get = selector => scene.querySelector(selector)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const hear = get('.surf')
@@ -104,3 +105,81 @@ window.mountCoast = function mountCoast(scene) {
   }
 }
 
+
+function mountPostcard(scene,dialog){
+  const canvas=dialog.querySelector('canvas'),ctx=canvas.getContext('2d')
+  const input=dialog.querySelector('input'),save=dialog.querySelector('.export-card button')
+  const note=dialog.querySelector('small')
+  const styles={day:'/coast.webp',night:'/coast-evening.webp',sunset:'/landscape/top_img_8.jpg'}
+  const stamp=new Date().toLocaleDateString('sv-SE').replaceAll('-','.')
+  let image
+  function paint(){
+    if(!image?.naturalWidth)return
+    // A high-resolution print with the image, inscription and a dated postmark.
+    ctx.fillStyle='#fffcf0'
+    ctx.fillRect(0,0,1440,1040)
+    const w=1360,h=770,k=Math.max(w/image.width,h/image.height)
+    ctx.drawImage(image,(image.width-w/k)/2,(image.height-h/k)*.87,w/k,h/k,40,40,w,h)
+    ctx.fillStyle='#183e4a'
+    ctx.font='600 46px Nunito,"Microsoft YaHei",sans-serif'
+    ctx.fillText(input.value,62,904,1030)
+    ctx.font='700 39px Kalam,cursive'
+    ctx.fillStyle='#09796f'
+    ctx.fillText('OneMe.Log',64,986)
+    ctx.font='600 27px Nunito,sans-serif'
+    ctx.fillStyle='#587c7e'
+    ctx.fillText('·   '+stamp,298,982)
+    ctx.save()
+    ctx.translate(1260,907);ctx.rotate(-.18)
+    ctx.strokeStyle=ctx.fillStyle='#db6547'
+    ctx.lineWidth=4
+    for(const radius of [98,87]){
+      ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.stroke()
+    }
+    ctx.textAlign='center'
+    ctx.font='900 22px Nunito,sans-serif'
+    ctx.fillText('BY THE SEA',0,-40)
+    ctx.fillText('POST',0,61)
+    ctx.beginPath();ctx.arc(0,7,27,Math.PI,2*Math.PI);ctx.stroke()
+    for(const y of [10,26]){
+      ctx.beginPath()
+      for(let x=-57;x<=57;x+=2)ctx.lineTo(x,y+4*Math.sin(x/7))
+      ctx.stroke()
+    }
+    for(const y of [-12,4,20]){
+      ctx.beginPath()
+      for(let x=-173;x<-78;x+=2)ctx.lineTo(x,y+4*Math.sin(x/8))
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  async function select(key){
+    dialog.querySelectorAll('[data-sky]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.sky===key)))
+    note.textContent='正在准备预览…'
+    save.disabled=true
+    const pic=new Image()
+    image=pic
+    pic.src=styles[key]
+    try{
+      await Promise.all([pic.decode(),document.fonts.ready])
+      if(pic!==image)return
+      paint()
+      save.disabled=false
+      note.textContent='只在本机生成 · PNG'
+    }catch{if(pic===image)note.textContent='图片未加载，请重试'}
+  }
+  scene.querySelector('.card-maker').onclick=()=>{
+    dialog.showModal()
+    select(document.documentElement.dataset.mode==='dark'?'night':'day')
+  }
+  dialog.querySelectorAll('[data-sky]').forEach(el=>el.onclick=()=>select(el.dataset.sky))
+  input.oninput=paint
+  save.onclick=()=>canvas.toBlob(blob=>{
+    if(!blob){note.textContent='请重试';return}
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob)
+    a.download='OneMe-'+stamp+'.png'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  })
+}

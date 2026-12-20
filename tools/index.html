@@ -4,13 +4,14 @@
 <meta name="referrer" content="no-referrer">
 <title>工具 · OneMe.Log</title>
 <meta name="description" content="记录编程、个人项目与日常生活。">
+<link rel="alternate" type="application/atom+xml" title="OneMe.Log" href="/atom.xml">
 <link rel="canonical" href="https://ylm1379239710.github.io/tools/index.html"><link rel="icon" href="/coast.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 
-<script>document.documentElement.dataset.mode=localStorage.mode||'light'</script>
+<script>try{document.documentElement.dataset.mode=localStorage.mode||'light'}catch{}</script>
 <link rel="stylesheet" href="/github-dark.min.css"><link rel="stylesheet" href="/APlayer.min.css"><link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/coast.css">
-<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/app.js"></script>
+<link rel="stylesheet" href="/coast.css"><link rel="stylesheet" href="/journal.css">
+<script defer src="/pjax.min.js"></script><script defer src="/APlayer.min.js"></script><script defer src="/chinese.js"></script><script defer src="/coast.js"></script><script defer src="/reader.js"></script><script defer src="/app.js"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body data-twikoo="https://merry-smakager-952f3e.netlify.app/.netlify/functions/twikoo" data-count="true" data-playlist="602323472">
 <header><div class="wrap bar">
@@ -75,7 +76,7 @@
 
 <a href="/about/">关于</a>
 </nav>
-<div class="actions"><button id="search" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="actions"><button id="search" title="搜索文章 (Ctrl + K)" aria-label="搜索"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-search"
   xmlns="http://www.w3.org/2000/svg"
@@ -90,6 +91,21 @@
 >
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
+</svg>
+</button><button id="shelf" title="收藏与阅读记录" aria-label="收藏与阅读记录" aria-haspopup="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
 </svg>
 </button><button id="mode" aria-label="切换主题"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
@@ -149,7 +165,7 @@
 </button></div>
 </div></header>
 <main class="wrap">
-<section class="card paper single"><h1>工具</h1>
+<section class="card paper single "><h1>工具</h1>
 
 <div class="tiles">
 <a target="_blank" rel="noopener" href="https://metaso.cn/?s=tboxs&amp;referrer_s=tboxs" class="tile"><img src="https://www.tboxn.com/wp-content/uploads/2024/08/1722585019-a6907a8557e3f37d36f462800dfb1500.jpeg" alt="" loading="lazy">
@@ -202,11 +218,155 @@
 </main>
 <footer class="wrap">© 2025 – 2026 Lyle　·　Hexo / Horizon
 <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv"></span></span> <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv"></span></span>
-<button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
-<dialog id="finder"><form method="dialog"><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索文章"><button>关闭</button></form><div id="matches"></div></dialog>
+<a class="feed" target="_blank" href="/atom.xml"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-rss"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" />
+</svg>
+ 订阅</a><button id="columns">切换侧栏</button><button id="translate">繁 / 简</button></footer>
+<dialog id="finder" aria-label="搜索文章">
+  <form method="dialog"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" placeholder="搜索文章、分类、标签或正文…" aria-label="搜索文章" autocomplete="off"><button aria-label="关闭搜索"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></form>
+  <div class="results-meta"><span id="total" role="status"></span><span>↑ ↓ 选择　Enter 打开</span></div><div id="matches"></div>
+</dialog>
+<dialog id="library" aria-label="我的阅读">
+  <div class="dialog-title"><h2>我的阅读</h2><button aria-label="关闭" data-close><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div>
+  <div class="shelf-tabs"><button data-list="saved"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-bookmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+ 收藏</button><button data-list="recent"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-history"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
+ 最近阅读</button></div>
+  <div id="shelf-list"></div>
+  <div class="library-foot"><small>仅保存在当前浏览器</small><button id="clear-recent" hidden>清空记录</button></div>
+</dialog>
+<div id="flash" role="status" hidden></div>
 <dialog id="zoom" aria-label="查看大图"><img alt=""></dialog>
 <div id="context" class="popup" hidden><div><button data-act="back">←</button><button data-act="reload">↻</button><button data-act="forward">→</button><a href="/">首页</a></div><button data-act="copy">复制选中内容</button><button data-act="mode">昼夜切换</button><button data-act="focus">阅读模式</button></div>
-<div class="dock"><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<div class="dock"><button id="toc-open" aria-label="打开文章目录" title="文章目录" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-list-tree"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 5h13" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="M3 10a2 2 0 0 0 2 2h3" />
+  <path d="M3 5v12a2 2 0 0 0 2 2h3" />
+</svg>
+</button><button id="unfocus" aria-label="退出阅读模式" title="退出阅读模式" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  class="lucide lucide-minimize-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m14 10 7-7" />
+  <path d="M20 10h-6V4" />
+  <path d="m3 21 7-7" />
+  <path d="M4 14h6v6" />
+</svg>
+</button><button id="top" aria-label="返回顶部" hidden><!-- @license lucide-static v1.94.0 - ISC -->
 <svg
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
