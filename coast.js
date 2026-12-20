@@ -1,5 +1,6 @@
 window.mountCoast = function mountCoast(scene) {
   if (!scene) return
+  if(scene.classList.contains('personal')) mountDesk(scene, document.getElementById('desk'))
   mountPostcard(scene,document.getElementById('postcard'))
   const get = selector => scene.querySelector(selector)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -182,4 +183,37 @@ function mountPostcard(scene,dialog){
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   })
+}
+
+function mountDesk(scene, dialog) {
+  const note=scene.querySelector('.desk-note')
+  const interests=[...scene.querySelectorAll('[data-peek]')]
+  const labels=[...note.querySelectorAll('span')]
+  const tabs=[...dialog.querySelectorAll('[data-switch]')]
+  const pages=[...dialog.querySelectorAll('.desk-sheet')]
+  let current=0
+  function show(index){
+    current=index
+    labels.forEach((el,i)=>el.hidden=i!==index)
+    pages.forEach((el,i)=>el.hidden=i!==index)
+    tabs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))
+    interests.forEach((el,i)=>el.classList.toggle('inked',i===index))
+  }
+  function open(index){
+    show(index)
+    dialog.showModal()
+    tabs[index].focus({preventScroll:true})
+    dialog.scrollTop=0
+  }
+  interests.forEach((el,i)=>{
+    el.onpointerenter=event=>{if(event.pointerType==='mouse')show(i)}
+    el.onfocus=()=>show(i)
+    el.onclick=()=>open(i)
+  })
+  tabs.forEach((el,i)=>el.onclick=()=>show(i))
+  note.onclick=()=>open(current)
+  dialog.addEventListener('click',event=>{
+    if(event.target.closest('a[href^="/"]'))dialog.close()
+  })
+  show(0)
 }
