@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
 <title>OneMe.Log</title><id>https:&#x2F;&#x2F;ylm1379239710.github.io/</id><link href="https:&#x2F;&#x2F;ylm1379239710.github.io/"/>
-<link rel="self" href="https:&#x2F;&#x2F;ylm1379239710.github.io/atom.xml"/><updated>2026-12-19T12:26:07.000Z</updated>
+<link rel="self" href="https:&#x2F;&#x2F;ylm1379239710.github.io/atom.xml"/><updated>2026-12-21T09:02:32.000Z</updated>
 <author><name>Lyle</name></author>
-<entry><title>SignalLab（时序数据分析与可视化工具）</title><link href="https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;12&#x2F;19&#x2F;signallab&#x2F;"/><id>https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;12&#x2F;19&#x2F;signallab&#x2F;</id>
-<published>2026-12-19T11:20:47.000Z</published><updated>2026-12-19T12:26:07.000Z</updated>
-<summary>面向控制工程和实验数据分析的 Windows 桌面软件，支持多路信号联动显示、分段统计、控制性能分析和图表批量导出。</summary></entry>
+<entry><title>SignalLab v1.1.2（时序数据分析与可视化工具）</title><link href="https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;12&#x2F;19&#x2F;signallab&#x2F;"/><id>https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;12&#x2F;19&#x2F;signallab&#x2F;</id>
+<published>2026-12-19T11:20:47.000Z</published><updated>2026-12-21T09:02:32.000Z</updated>
+<summary>SignalLab 用于时序数据分析和图表导出。v1.1.2 支持后台读取大文件、自定义图表行列和单独移除曲线，并改进了 EMF 导出。</summary></entry>
 <entry><title>小说语音阅读器（听小说）</title><link href="https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;03&#x2F;04&#x2F;%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89&#x2F;"/><id>https:&#x2F;&#x2F;ylm1379239710.github.io&#x2F;2026&#x2F;03&#x2F;04&#x2F;%E5%B0%8F%E8%AF%B4%E8%AF%AD%E9%9F%B3%E9%98%85%E8%AF%BB%E5%99%A8%EF%BC%88%E5%90%AC%E5%B0%8F%E8%AF%B4%EF%BC%89&#x2F;</id>
 <published>2026-03-03T16:00:00.000Z</published><updated>2026-03-04T06:05:30.347Z</updated>
 <summary>用 PySide6 构建桌面阅读器，整合多个小说源、书架和 Edge-TTS 语音朗读。文中附界面截图、运行步骤和打包方法。</summary></entry>
